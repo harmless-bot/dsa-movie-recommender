@@ -1,0 +1,4686 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineVerse DSA — Cinematic Movie Discovery by Divyanshu Rai</title>
+  <meta name="author" content="Divyanshu Rai">
+  <meta name="description" content="CineVerse DSA - Created by Divyanshu Rai (IG: @divyanshu.xe, GitHub: harmless-bot)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════════════════════
+   DESIGN SYSTEM — CSS VARIABLES
+═══════════════════════════════════════════════════════ */
+    :root {
+      --bg-base: #070710;
+      --bg-deep: #04040a;
+      --bg-panel: rgba(16, 16, 32, 0.85);
+      --bg-glass: rgba(255, 255, 255, 0.04);
+      --bg-glass-hover: rgba(255, 255, 255, 0.08);
+      --accent: #e8a020;
+      --accent-glow: rgba(232, 160, 32, 0.3);
+      --accent-soft: rgba(232, 160, 32, 0.15);
+      --accent-2: #c44d58;
+      --text-primary: #f0ede8;
+      --text-secondary: #8a8799;
+      --text-muted: #4a4860;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(232, 160, 32, 0.3);
+      --shadow-card: 0 8px 40px rgba(0, 0, 0, 0.6);
+      --shadow-glow: 0 0 40px rgba(232, 160, 32, 0.2);
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+      --radius: 16px;
+      --radius-sm: 8px;
+      --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+   BASE RESET
+═══════════════════════════════════════════════════════ */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-deep);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--text-muted);
+      border-radius: 3px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      font-family: var(--font-body);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    ::selection {
+      background: var(--accent-soft);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+   KEYFRAME ANIMATIONS
+═══════════════════════════════════════════════════════ */
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    @keyframes floatSlow {
+
+      0%,
+      100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-20px) rotate(2deg);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.7;
+        transform: scale(0.96);
+      }
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: -200% 0;
+      }
+
+      100% {
+        background-position: 200% 0;
+      }
+    }
+
+    @keyframes particleDrift {
+      0% {
+        transform: translateY(100vh) translateX(0px);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      90% {
+        opacity: 0.5;
+      }
+
+      100% {
+        transform: translateY(-20px) translateX(40px);
+        opacity: 0;
+      }
+    }
+
+    @keyframes glowPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 20px var(--accent-glow);
+      }
+
+      50% {
+        box-shadow: 0 0 60px var(--accent-glow), 0 0 100px rgba(232, 160, 32, 0.1);
+      }
+    }
+
+    @keyframes scanLine {
+      from {
+        transform: translateY(-100%);
+      }
+
+      to {
+        transform: translateY(100vh);
+      }
+    }
+
+    @keyframes countUp {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes barFill {
+      from {
+        width: 0%;
+      }
+
+      to {
+        width: var(--target-width);
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes rankBadge {
+      from {
+        transform: scale(0) rotate(-20deg);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: scale(0.92) translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes bgOrb {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      33% {
+        transform: translate(40px, -30px) scale(1.1);
+      }
+
+      66% {
+        transform: translate(-20px, 40px) scale(0.9);
+      }
+    }
+
+    @keyframes typewriter {
+      from {
+        width: 0;
+      }
+
+      to {
+        width: 100%;
+      }
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0;
+      }
+    }
+
+    /* ═══════════════════════════════════════════════════════
+   REVEAL SYSTEM (scroll triggered)
+═══════════════════════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .reveal-delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    .reveal-delay-4 {
+      transition-delay: 0.4s;
+    }
+
+    .reveal-delay-5 {
+      transition-delay: 0.5s;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════════════════ */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 68px;
+      transition: background var(--transition), backdrop-filter var(--transition), border-bottom var(--transition);
+    }
+
+    nav.scrolled {
+      background: rgba(7, 7, 16, 0.92);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-logo span {
+      color: var(--accent);
+    }
+
+    .nav-logo .logo-ai {
+      background: var(--accent);
+      color: #000;
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 6px;
+      border-radius: 4px;
+      vertical-align: super;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0.03em;
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #000;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 8px 20px;
+      border-radius: 40px;
+      transition: all var(--transition);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-cta:hover {
+      background: #f5b83a;
+      box-shadow: 0 0 24px var(--accent-glow);
+      transform: translateY(-1px);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+   HERO SECTION
+═══════════════════════════════════════════════════════ */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      padding: 140px 2rem 2rem;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(16, 10, 40, 1) 0%, var(--bg-base) 70%);
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: bgOrb 12s ease-in-out infinite;
+    }
+
+    .hero-orb-1 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(232, 160, 32, 0.12) 0%, transparent 70%);
+      top: 10%;
+      left: 20%;
+      animation-delay: 0s;
+    }
+
+    .hero-orb-2 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(196, 77, 88, 0.1) 0%, transparent 70%);
+      top: 30%;
+      right: 15%;
+      animation-delay: -4s;
+    }
+
+    .hero-orb-3 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(80, 60, 180, 0.1) 0%, transparent 70%);
+      bottom: 20%;
+      left: 40%;
+      animation-delay: -8s;
+    }
+
+    #particles-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(232, 160, 32, 0.1);
+      border: 1px solid rgba(232, 160, 32, 0.25);
+      border-radius: 40px;
+      padding: 6px 16px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease 0.2s both;
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s ease infinite;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title .line-1 {
+      display: block;
+      animation: fadeUp 0.9s ease 0.4s both;
+    }
+
+    .hero-title .line-2 {
+      display: block;
+      color: var(--accent);
+      font-style: italic;
+      animation: fadeUp 0.9s ease 0.55s both;
+    }
+
+    .hero-title .line-3 {
+      display: block;
+      animation: fadeUp 0.9s ease 0.7s both;
+    }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+      animation: fadeUp 0.9s ease 0.85s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.9s ease 1s both;
+      margin-bottom: 4rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #e8a020 0%, #f5b83a 100%);
+      color: #000;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 14px 32px;
+      border-radius: 50px;
+      letter-spacing: 0.02em;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+      border: 2px solid transparent;
+      box-shadow: 0 4px 15px rgba(232, 160, 32, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 12px 40px rgba(232, 160, 32, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text-primary);
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 14px 32px;
+      border-radius: 50px;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--border);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(232, 160, 32, 0.08);
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 12px 30px rgba(232, 160, 32, 0.2);
+    }
+
+    .hero-stats {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.9s ease 1.15s both;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: block;
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+
+    .hero-stat-divider {
+      width: 1px;
+      height: 40px;
+      background: var(--border);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      animation: fadeIn 1s ease 1.5s both;
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      animation: float 2s ease-in-out infinite;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+   SECTION SHELL
+═══════════════════════════════════════════════════════ */
+    .section {
+      padding: 6rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-full {
+      padding: 6rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 3.5rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-label-line {
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .section-title em {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      max-width: 400px;
+      text-align: right;
+    }
+
+    .see-all {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--transition);
+    }
+
+    .see-all:hover {
+      border-color: var(--accent);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+   MOVIE CARD
+═══════════════════════════════════════════════════════ */
+    .movie-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease;
+      position: relative;
+      animation: float var(--float-dur, 6s) ease-in-out infinite;
+      animation-delay: var(--float-delay, 0s);
+    }
+
+    .movie-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.15), transparent);
+      transform: skewX(-20deg);
+      z-index: 10;
+      transition: none;
+      pointer-events: none;
+    }
+
+    .movie-card:hover {
+      transform: translateY(-12px) scale(1.03);
+      border-color: var(--accent);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 30px var(--accent-glow);
+      animation-play-state: paused;
+    }
+
+    .movie-poster {
+      width: 100%;
+      aspect-ratio: 2/3;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .movie-poster-gradient {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+      position: relative;
+    }
+
+    .poster-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.1) 60%);
+    }
+
+    .movie-poster-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+
+    .movie-year-badge {
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.6);
+      font-weight: 500;
+    }
+
+    .movie-rating-badge {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      border: 1px solid rgba(232, 160, 32, 0.3);
+      float: right;
+    }
+
+    .movie-card-body {
+      padding: 1rem;
+    }
+
+    .movie-card-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 0.4rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .movie-genre-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 4px;
+      padding: 2px 8px;
+      margin-bottom: 0.6rem;
+    }
+
+    .movie-popularity-bar {
+      height: 2px;
+      background: var(--border);
+      border-radius: 1px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+
+    .movie-popularity-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #f5b83a);
+      border-radius: 1px;
+      transition: width 1s ease;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+   FEATURED CAROUSEL
+═══════════════════════════════════════════════════════ */
+    #featured {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .carousel-container {
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 1rem 2rem 2rem;
+      cursor: grab;
+    }
+
+    .carousel-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .carousel-container.grabbing {
+      cursor: grabbing;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 1.25rem;
+      width: max-content;
+      padding: 0 max(2rem, calc((100vw - 1400px)/2));
+    }
+
+    .carousel-card {
+      width: 200px;
+      flex-shrink: 0;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+   TRENDING SECTION
+═══════════════════════════════════════════════════════ */
+    #trending {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .trending-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .trending-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .trending-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .trending-item:hover {
+      border-color: var(--border-accent);
+      transform: translateX(4px);
+    }
+
+    .trending-item:hover::before {
+      opacity: 1;
+    }
+
+    .trending-rank {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--text-muted);
+      min-width: 50px;
+      text-align: center;
+      line-height: 1;
+      animation: rankBadge 0.5s ease backwards;
+    }
+
+    .trending-rank.top {
+      color: var(--accent);
+    }
+
+    .trending-thumb {
+      width: 52px;
+      height: 72px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .trending-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .trending-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 0.3rem;
+    }
+
+    .trending-meta {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .trending-pop-bar {
+      flex: 1;
+      background: var(--border);
+      height: 2px;
+      border-radius: 1px;
+      overflow: hidden;
+    }
+
+    .trending-pop-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 1px;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+   DISCOVERY / SEARCH SECTION
+═══════════════════════════════════════════════════════ */
+    #discovery {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-container {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 1rem 1.5rem 1rem 3.5rem;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--text-primary);
+      outline: none;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:hover {
+      border-color: rgba(232, 160, 32, 0.3);
+      box-shadow: 0 0 15px rgba(232, 160, 32, 0.1);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 20px rgba(232, 160, 32, 0.2), inset 0 0 10px rgba(232, 160, 32, 0.05);
+      transform: scale(1.01);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 1rem;
+      pointer-events: none;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .filter-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    .filter-pill {
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 5px 14px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--border-accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #000;
+    }
+
+    .sort-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .sort-pill {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 14px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .sort-pill:hover {
+      color: var(--text-primary);
+      border-color: rgba(232, 160, 32, 0.4);
+      background: rgba(232, 160, 32, 0.05);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(232, 160, 32, 0.15);
+    }
+
+    .sort-pill.active {
+      border-color: var(--accent);
+      color: #000;
+      background: var(--accent);
+      box-shadow: 0 4px 15px rgba(232, 160, 32, 0.4);
+    }
+
+    .discovery-results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .results-count {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .results-count span {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .discovery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .discovery-grid .movie-card {
+      animation: fadeUp 0.4s ease backwards;
+    }
+
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 5rem 2rem;
+      color: var(--text-muted);
+    }
+
+    .no-results-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+
+    .no-results-text {
+      font-size: 0.9rem;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+   RECOMMENDATION ENGINE SECTION
+═══════════════════════════════════════════════════════ */
+    #recommendations {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .engine-panel {
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .engine-panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    .engine-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .engine-title-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .engine-icon {
+      font-size: 1.5rem;
+    }
+
+    .engine-name {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .engine-badge {
+      background: rgba(232, 160, 32, 0.15);
+      border: 1px solid rgba(232, 160, 32, 0.3);
+      color: var(--accent);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .engine-controls {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .topk-select {
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      color: var(--text-primary);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .algo-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .toggle-switch {
+      width: 38px;
+      height: 20px;
+      background: var(--border);
+      border-radius: 10px;
+      position: relative;
+      cursor: pointer;
+      transition: background var(--transition);
+      flex-shrink: 0;
+    }
+
+    .toggle-switch.on {
+      background: var(--accent);
+    }
+
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 14px;
+      height: 14px;
+      background: white;
+      border-radius: 50%;
+      transition: transform var(--transition);
+    }
+
+    .toggle-switch.on::after {
+      transform: translateX(18px);
+    }
+
+    .run-sort-btn {
+      background: var(--accent);
+      color: #000;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 8px 20px;
+      border-radius: 8px;
+      transition: all var(--transition);
+    }
+
+    .run-sort-btn:hover {
+      background: #f5b83a;
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+
+    .algo-visualizer {
+      display: none;
+      margin-top: 2rem;
+      padding: 2.5rem;
+      background: linear-gradient(135deg, #050510 0%, #0a0a1a 100%);
+      border-radius: 16px;
+      border: 1px solid rgba(232, 160, 32, 0.2);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), inset 0 0 60px rgba(232, 160, 32, 0.05);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(20px);
+    }
+
+    .algo-visualizer::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at center, rgba(232, 160, 32, 0.1) 0%, transparent 60%);
+      animation: spin 30s linear infinite;
+      pointer-events: none;
+    }
+
+    .algo-visualizer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 255, 255, 0.02) 2px, rgba(255, 255, 255, 0.02) 4px);
+      pointer-events: none;
+    }
+
+    .algo-visualizer.visible {
+      display: block;
+    }
+
+    .algo-viz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .algo-viz-title {
+      font-size: 1.3rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 800;
+      text-shadow: 0 0 15px var(--accent-glow);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .algo-viz-title::before {
+      content: 'REC';
+      font-size: 0.6rem;
+      background: #ff3366;
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: 4px;
+      animation: blink 1s infinite;
+    }
+
+    .algo-metrics-hud {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .hud-metric {
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(232, 160, 32, 0.3);
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: inset 0 0 10px rgba(232, 160, 32, 0.1);
+    }
+
+    .hud-metric-label {
+      font-size: 0.65rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .hud-metric-value {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+
+    .algo-bars {
+      position: relative;
+      height: 160px;
+      border-bottom: 3px solid rgba(232, 160, 32, 0.4);
+      margin-bottom: 1.5rem;
+      perspective: 1000px;
+      z-index: 2;
+    }
+
+    @keyframes scanBar {
+      0% {
+        top: 0%;
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      90% {
+        opacity: 1;
+      }
+
+      100% {
+        top: 100%;
+        opacity: 0;
+      }
+    }
+
+    .algo-bars::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: rgba(232, 160, 32, 0.8);
+      box-shadow: 0 0 15px var(--accent);
+      animation: scanBar 2.5s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .algo-movie-card {
+      position: absolute;
+      bottom: 10px;
+      border-radius: 8px;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      transition: left 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s, box-shadow 0.3s, filter 0.3s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.8);
+      background: var(--bg-panel);
+      overflow: hidden;
+      height: 120px;
+      transform: rotateX(5deg);
+    }
+
+    .algo-movie-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .algo-movie-card img {
+      width: 100%;
+      height: 90px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+      filter: grayscale(20%);
+      transition: filter 0.3s;
+    }
+
+    .algo-card-value {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #fff;
+      padding: 4px 0;
+      font-family: monospace;
+      text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+    }
+
+    .algo-movie-card.comparing {
+      border-color: #ff3366;
+      transform: translateY(-15px) scale(1.15) rotateY(15deg);
+      box-shadow: 0 15px 30px rgba(255, 51, 102, 0.5), 0 0 30px rgba(255, 51, 102, 0.8);
+      z-index: 10;
+    }
+
+    .algo-movie-card.comparing img {
+      filter: grayscale(0%) contrast(1.2);
+    }
+
+    .algo-movie-card.swapping {
+      border-color: #e8a020;
+      transform: translateY(-25px) scale(1.25) rotateY(0deg) rotateZ(5deg);
+      box-shadow: 0 20px 40px rgba(232, 160, 32, 0.6), 0 0 50px #e8a020, 0 0 80px #e8a020;
+      z-index: 20;
+      filter: brightness(1.3);
+    }
+
+    .algo-movie-card.sorted {
+      border-color: #2ed573;
+      box-shadow: 0 0 25px rgba(46, 213, 115, 0.7);
+      transform: translateY(-5px) scale(1.05);
+    }
+
+    .algo-movie-card.sorted img {
+      filter: grayscale(0%);
+    }
+
+    .algo-status {
+      font-size: 1.05rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-align: center;
+      margin-top: 1.5rem;
+      min-height: 1.5em;
+      font-family: monospace;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid rgba(232, 160, 32, 0.2);
+      position: relative;
+      z-index: 2;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+    }
+
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .rec-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all var(--transition);
+      animation: fadeUp 0.5s ease backwards;
+    }
+
+    .rec-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-card), 0 0 30px var(--accent-glow);
+    }
+
+    .rec-rank-overlay {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 32px;
+      height: 32px;
+      background: var(--accent);
+      color: #000;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 900;
+      z-index: 2;
+    }
+
+    .rec-confidence {
+      padding: 0.75rem 1rem 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rec-confidence-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .rec-confidence-bar {
+      flex: 1;
+      height: 3px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .rec-confidence-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      border-radius: 2px;
+    }
+
+    .rec-confidence-pct {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+   DASHBOARD SECTION
+═══════════════════════════════════════════════════════ */
+    #dashboard {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dash-panel {
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .dash-panel-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .dash-panel-title::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: block;
+    }
+
+    .genre-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .genre-bar-label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      min-width: 80px;
+      text-align: right;
+    }
+
+    .genre-bar-track {
+      flex: 1;
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .genre-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      border-radius: 3px;
+      width: 0%;
+      transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .genre-bar-count {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      min-width: 28px;
+    }
+
+    .rating-hist {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 80px;
+    }
+
+    .rating-hist-bar {
+      flex: 1;
+      background: var(--accent-soft);
+      border-radius: 4px 4px 0 0;
+      transition: height 1s ease;
+      min-height: 3px;
+      position: relative;
+    }
+
+    .rating-hist-bar:hover {
+      background: var(--accent);
+    }
+
+    .rating-hist-label {
+      position: absolute;
+      bottom: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .stat-box {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .stat-box-num {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: block;
+      line-height: 1;
+    }
+
+    .stat-box-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 4px;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 11px;
+      top: 12px;
+      bottom: 0;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      position: relative;
+      animation: slideInLeft 0.4s ease backwards;
+    }
+
+    .timeline-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--bg-base);
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.6rem;
+    }
+
+    .timeline-dot.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .timeline-content {
+      flex: 1;
+    }
+
+    .timeline-action {
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .timeline-time {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+   MODAL
+═══════════════════════════════════════════════════════ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .modal {
+      background: #0f0f1e;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: modalIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      scrollbar-width: thin;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8), 0 0 40px rgba(232, 160, 32, 0.1);
+    }
+
+    .modal-hero {
+      height: 240px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .modal-hero-gradient {
+      width: 100%;
+      height: 100%;
+    }
+
+    .modal-hero-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem;
+      background: linear-gradient(to top, rgba(15, 15, 30, 1) 0%, transparent 100%);
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 36px;
+      height: 36px;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: var(--text-primary);
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition);
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--border-accent);
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+    }
+
+    .modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-tag {
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .modal-tag.accent {
+      background: var(--accent-soft);
+      border-color: var(--border-accent);
+      color: var(--accent);
+    }
+
+    .modal-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-score-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-score-item {
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .modal-score-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .modal-score-bar {
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+
+    .modal-score-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      border-radius: 2px;
+    }
+
+    .modal-score-val {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .modal-section-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .related-strip {
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+      scrollbar-width: none;
+    }
+
+    .related-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .related-mini {
+      width: 80px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .related-mini:hover {
+      transform: scale(1.05);
+    }
+
+    .related-mini-poster {
+      width: 80px;
+      height: 110px;
+    }
+
+    .related-mini-title {
+      font-size: 0.65rem;
+      line-height: 1.3;
+      margin-top: 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      color: var(--text-secondary);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════════ */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem;
+      text-align: center;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .footer-dsa-note {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 1.2rem;
+      display: inline-block;
+      font-family: monospace;
+      letter-spacing: 0.03em;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+   SKELETON LOADING
+═══════════════════════════════════════════════════════ */
+    .skeleton {
+      background: linear-gradient(90deg, var(--bg-glass) 25%, rgba(255, 255, 255, 0.07) 50%, var(--bg-glass) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: var(--radius);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+   WATCHLIST BUTTON ON CARDS
+═══════════════════════════════════════════════════════ */
+    .wl-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      z-index: 10;
+      cursor: pointer;
+      transition: all var(--transition);
+      color: var(--text-secondary);
+    }
+
+    .wl-btn:hover {
+      background: rgba(232, 160, 32, 0.2);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: scale(1.1);
+    }
+
+    .wl-btn.in-watchlist {
+      background: rgba(232, 160, 32, 0.25);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+   WATCHLIST NAV BADGE
+═══════════════════════════════════════════════════════ */
+    .wl-nav-btn {
+      position: relative;
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .wl-nav-btn:hover {
+      border-color: var(--border-accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .wl-badge {
+      background: var(--accent);
+      color: #000;
+      font-size: 0.62rem;
+      font-weight: 800;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      display: none;
+    }
+
+    .wl-badge.has-items {
+      display: inline-flex;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+   WATCHLIST DRAWER
+═══════════════════════════════════════════════════════ */
+    @keyframes drawerIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes drawerOut {
+      from {
+        transform: translateX(0);
+        opacity: 1;
+      }
+
+      to {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+    }
+
+    .wl-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .wl-overlay.open {
+      display: block;
+    }
+
+    .wl-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 400px;
+      max-width: 95vw;
+      z-index: 1501;
+      background: #0e0e1e;
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .wl-drawer.open {
+      transform: translateX(0);
+    }
+
+    .wl-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 1.5rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .wl-drawer-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .wl-drawer-count {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      color: var(--accent);
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-weight: 600;
+    }
+
+    .wl-drawer-close {
+      width: 32px;
+      height: 32px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      color: var(--text-secondary);
+    }
+
+    .wl-drawer-close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .wl-drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--text-muted) transparent;
+    }
+
+    .wl-empty {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+      text-align: center;
+      color: var(--text-muted);
+      gap: 1rem;
+    }
+
+    .wl-empty-icon {
+      font-size: 3rem;
+      opacity: 0.4;
+    }
+
+    .wl-empty-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .wl-empty-sub {
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+
+    .wl-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      position: relative;
+      animation: fadeUp 0.3s ease backwards;
+    }
+
+    .wl-item:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-glass-hover);
+      transform: translateX(-3px);
+    }
+
+    .wl-item-poster {
+      width: 44px;
+      height: 62px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .wl-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .wl-item-title {
+      font-weight: 600;
+      font-size: 0.88rem;
+      line-height: 1.25;
+      margin-bottom: 0.3rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .wl-item-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .wl-item-rating {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .wl-item-remove {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(196, 77, 88, 0.1);
+      border: 1px solid rgba(196, 77, 88, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: var(--accent-2);
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .wl-item-remove:hover {
+      background: rgba(196, 77, 88, 0.25);
+      border-color: var(--accent-2);
+    }
+
+    .wl-drawer-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .wl-clear-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid rgba(196, 77, 88, 0.3);
+      color: var(--accent-2);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 10px;
+      border-radius: 8px;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+
+    .wl-clear-btn:hover {
+      background: rgba(196, 77, 88, 0.1);
+      border-color: var(--accent-2);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+   TOAST NOTIFICATIONS
+═══════════════════════════════════════════════════════ */
+    @keyframes toastIn {
+      from {
+        transform: translateY(20px) scale(0.95);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes toastOut {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+
+      to {
+        transform: translateY(10px) scale(0.95);
+        opacity: 0;
+      }
+    }
+
+    #toastContainer {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: rgba(14, 14, 30, 0.95);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      border-radius: 50px;
+      padding: 10px 20px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: toastIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      white-space: nowrap;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .toast.add {
+      border-color: rgba(232, 160, 32, 0.4);
+    }
+
+    .toast.remove {
+      border-color: rgba(196, 77, 88, 0.4);
+    }
+
+    .toast.exiting {
+      animation: toastOut 0.25s ease forwards;
+    }
+
+    .toast-icon {
+      font-size: 1rem;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+   YEAR FILTER RANGE
+═══════════════════════════════════════════════════════ */
+    .year-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .year-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .year-range-label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      white-space: nowrap;
+      min-width: 72px;
+    }
+
+    input[type=range].year-slider {
+      -webkit-appearance: none;
+      flex: 1;
+      height: 3px;
+      background: var(--border);
+      border-radius: 3px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type=range].year-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      border: 2px solid var(--bg-base);
+      box-shadow: 0 0 0 2px var(--accent-glow);
+    }
+
+    input[type=range].year-slider::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      border: 2px solid var(--bg-base);
+    }
+
+    .year-val {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 700;
+      min-width: 36px;
+      text-align: center;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+   MODAL WATCHLIST BUTTON
+═══════════════════════════════════════════════════════ */
+    .modal-wl-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: var(--font-body);
+    }
+
+    .modal-wl-btn:hover {
+      border-color: var(--border-accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .modal-wl-btn.in-watchlist {
+      background: var(--accent-soft);
+      border-color: var(--border-accent);
+      color: var(--accent);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-stats {
+        gap: 1.5rem;
+      }
+
+      .hero-stat-divider {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .section {
+        padding: 4rem 1.25rem;
+      }
+
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .section-sub {
+        text-align: left;
+      }
+
+      .discovery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .rec-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* ═══════════════════════════════════════════════════════
+   TMDB API SETUP PANEL
+═══════════════════════════════════════════════════════ */
+    #apiSetupBanner {
+      display: none !important;
+      /* Removed as per user request */
+      position: fixed;
+      top: 68px;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      background: linear-gradient(90deg, #1a1a2e 0%, #0f0f23 100%);
+      border-bottom: 1px solid var(--border-accent);
+      padding: 0.75rem 2.5rem;
+      align-items: center;
+      gap: 1rem;
+      animation: slideDown 0.4s ease forwards;
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    #apiSetupBanner.hidden {
+      display: none;
+    }
+
+    .api-banner-icon {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .api-banner-text {
+      flex: 1;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .api-banner-text strong {
+      color: var(--accent);
+    }
+
+    .api-banner-text a {
+      color: var(--accent);
+      text-decoration: underline;
+      opacity: 0.8;
+    }
+
+    .api-input-wrap {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    #tmdbApiInput {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      padding: 0.45rem 0.85rem;
+      width: 240px;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+
+    #tmdbApiInput:focus {
+      border-color: var(--accent);
+    }
+
+    #tmdbApiInput::placeholder {
+      color: var(--text-muted);
+    }
+
+    .api-save-btn {
+      background: var(--accent);
+      color: #000;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.45rem 1rem;
+      border-radius: 8px;
+      letter-spacing: 0.03em;
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+
+    .api-save-btn:hover {
+      background: #f5b83a;
+      transform: translateY(-1px);
+    }
+
+    .api-dismiss-btn {
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      padding: 0.4rem 0.6rem;
+      border-radius: 6px;
+      transition: color var(--transition);
+      flex-shrink: 0;
+    }
+
+    .api-dismiss-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .api-status {
+      font-size: 0.75rem;
+      color: #4caf50;
+      font-weight: 600;
+      display: none;
+    }
+
+    .api-status.visible {
+      display: inline;
+    }
+
+    .api-status.error {
+      color: var(--accent-2);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+   POSTER IMAGE STYLES (TMDB photos)
+═══════════════════════════════════════════════════════ */
+    .movie-poster-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: var(--radius) var(--radius) 0 0;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transition: transform 0.5s ease, filter 0.3s ease;
+    }
+
+    .movie-card:hover .movie-poster-img {
+      transform: scale(1.06);
+      filter: brightness(0.85);
+    }
+
+    .poster-shimmer {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.03) 25%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0.03) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: var(--radius) var(--radius) 0 0;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+   STREAMING LINKS — WATCH NOW BUTTONS
+═══════════════════════════════════════════════════════ */
+    .stream-buttons {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .stream-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stream-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.06);
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+
+    .stream-btn:hover::before {
+      transform: translateX(0);
+    }
+
+    .stream-btn.imdb {
+      background: #f5c518;
+      color: #000;
+      border-color: #f5c518;
+    }
+
+    .stream-btn.imdb:hover {
+      background: #ffd740;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(245, 197, 24, 0.4);
+    }
+
+    .stream-btn.justwatch {
+      background: rgba(255, 122, 0, 0.15);
+      color: #ff7a00;
+      border-color: rgba(255, 122, 0, 0.4);
+    }
+
+    .stream-btn.justwatch:hover {
+      background: rgba(255, 122, 0, 0.25);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(255, 122, 0, 0.25);
+    }
+
+    .stream-btn.tmdb-btn {
+      background: rgba(1, 180, 228, 0.12);
+      color: #01b4e4;
+      border-color: rgba(1, 180, 228, 0.35);
+    }
+
+    .stream-btn.tmdb-btn:hover {
+      background: rgba(1, 180, 228, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .stream-btn-icon {
+      font-size: 1rem;
+    }
+
+    /* Trending thumb image */
+    .trending-thumb-img {
+      width: 52px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+   ALGORITHM SELECTOR — New Sorting Algos
+═══════════════════════════════════════════════════════ */
+    .algo-selector {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .algo-pill {
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 20px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .algo-pill:hover {
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .algo-pill.active {
+      border-color: #00d4aa;
+      color: #00d4aa;
+      background: rgba(0, 212, 170, 0.08);
+    }
+
+    .algo-complexity {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-family: 'Courier New', monospace;
+      margin-top: 0.5rem;
+      padding: 0.4rem 0.8rem;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    /* Sort algo label in sort row */
+    .algo-sort-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+
+    .algo-sort-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .algo-sort-pill {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 20px;
+      padding: 0.32rem 0.8rem;
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .algo-sort-pill:hover {
+      color: var(--text-primary);
+      border-color: rgba(232, 160, 32, 0.4);
+      background: rgba(232, 160, 32, 0.05);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(232, 160, 32, 0.15);
+    }
+
+    .algo-sort-pill.active {
+      border-color: var(--accent);
+      color: #000;
+      background: var(--accent);
+      box-shadow: 0 4px 15px rgba(232, 160, 32, 0.4);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+   ENHANCED ANIMATIONS
+═══════════════════════════════════════════════════════ */
+    @keyframes posterReveal {
+      from {
+        opacity: 0;
+        transform: scale(1.05);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes watchNowPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(232, 160, 32, 0.4);
+      }
+
+      50% {
+        box-shadow: 0 0 0 8px rgba(232, 160, 32, 0);
+      }
+    }
+
+    .movie-card:hover .movie-card-body {
+      background: rgba(20, 20, 40, 0.98);
+    }
+
+    /* Ripple on card click */
+    .movie-card {
+      overflow: hidden;
+    }
+
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      animation: rippleAnim 0.6s linear;
+      background: rgba(232, 160, 32, 0.2);
+      pointer-events: none;
+    }
+
+    @keyframes rippleAnim {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    /* Enhanced hover glow on cards */
+    .movie-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .movie-card:hover::after {
+      border-color: rgba(232, 160, 32, 0.3);
+      box-shadow: 0 0 30px rgba(232, 160, 32, 0.1) inset;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══ TMDB API SETUP BANNER ═══ -->
+  <div id="apiSetupBanner">
+    <div class="api-banner-icon">🎬</div>
+    <div class="api-banner-text">
+      <strong>Enable Real Movie Posters</strong> — Enter your free TMDB API key to load actual movie images.
+      Get one at <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">themoviedb.org</a>
+      (free, instant).
+      <span class="api-status" id="apiStatus"></span>
+    </div>
+    <div class="api-input-wrap">
+      <input type="text" id="tmdbApiInput" placeholder="Paste your TMDB API key here…" autocomplete="off">
+      <button class="api-save-btn" onclick="saveTmdbKey()">Load Posters</button>
+      <button class="api-dismiss-btn" onclick="dismissApiBanner()">✕ Later</button>
+    </div>
+  </div>
+
+  <!-- ═══ NAVIGATION ═══ -->
+  <nav id="navbar" style="top:52px;">
+    <div class="nav-logo">
+      Cine<span>Verse</span><span class="logo-ai">DSA</span>
+    </div>
+    <div class="nav-links">
+      <a href="#featured">Featured</a>
+      <a href="#trending">Trending</a>
+      <a href="javascript:void(0)"
+        onclick="document.getElementById('discovery').scrollIntoView({behavior:'smooth'})">Discover</a>
+      <a href="javascript:void(0)"
+        onclick="document.getElementById('recommendations').scrollIntoView({behavior:'smooth'})">Recommend</a>
+      <a href="#dashboard">Dashboard</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:0.75rem;">
+      <button class="wl-nav-btn" id="wlNavBtn" onclick="openWatchlist()">
+        🎬 Watchlist <span class="wl-badge" id="wlBadge">0</span>
+      </button>
+      <a href="javascript:void(0)" onclick="document.getElementById('discovery').scrollIntoView({behavior:'smooth'})"
+        class="nav-cta"
+        style="background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.2);">Explore
+        Movies</a>
+      <a href="javascript:void(0)"
+        onclick="document.getElementById('recommendations').scrollIntoView({behavior:'smooth'})" class="nav-cta">Get
+        Recommendations</a>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section id="hero">
+    <div class="hero-bg">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-orb hero-orb-3"></div>
+    </div>
+    <canvas id="particles-canvas"></canvas>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        DSA-Powered · Cinematic Discovery
+      </div>
+      <h1 class="hero-title">
+        <span class="line-1">Discover Your</span>
+        <span class="line-2">Next Obsession</span>
+        <span class="line-3">Tonight.</span>
+      </h1>
+      <p class="hero-sub">
+        An intelligent movie recommendation engine built on Bubble Sort &amp; Arrays — wrapped in a cinematic experience
+        worthy of the silver screen.<br>
+        <span style="font-size: 0.9em; opacity: 0.8; margin-top: 10px; display: inline-block;">Developed by
+          <strong>Divyanshu Rai</strong> (IG: <a href="https://instagram.com/divyanshu.xe" target="_blank"
+            style="color:var(--accent); text-decoration:none;">@divyanshu.xe</a> | GitHub: <a
+            href="https://github.com/harmless-bot" target="_blank"
+            style="color:var(--accent); text-decoration:none;">harmless-bot</a>)</span>
+      </p>
+      <div class="hero-actions" style="display: flex; justify-content: center;">
+        <a href="javascript:void(0)"
+          onclick="document.getElementById('recommendations').scrollIntoView({behavior:'smooth'})" class="btn-primary"
+          style="padding: 1.25rem 3rem; font-size: 1.25rem; letter-spacing: 1px; box-shadow: 0 8px 32px rgba(232, 160, 32, 0.4); text-transform: uppercase;">
+          <span style="margin-right:10px;">⚡</span> Initialize DSA Analysis
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-num" id="stat-movies">0</span>
+          <span class="hero-stat-label">Movies</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-num" id="stat-genres">0</span>
+          <span class="hero-stat-label">Genres</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-num" id="stat-recs">0</span>
+          <span class="hero-stat-label">Recs Generated</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-num" id="stat-rating">0.0</span>
+          <span class="hero-stat-label">Avg Rating</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ═══ FEATURED CAROUSEL ═══ -->
+  <div id="featured" style="padding: 5rem 0; border-bottom: 1px solid var(--border);">
+    <div class="section" style="padding: 0 2rem 0;">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-label"><span class="section-label-line"></span>Editor's Picks</div>
+          <h2 class="section-title">Featured <em>Films</em></h2>
+        </div>
+        <a href="#discovery" class="see-all">Browse all →</a>
+      </div>
+    </div>
+    <div class="carousel-container" id="carousel">
+      <div class="carousel-track" id="carouselTrack"></div>
+    </div>
+  </div>
+
+  <!-- ═══ TRENDING ═══ -->
+  <div id="trending" style="padding: 5rem 0; border-bottom: 1px solid var(--border);">
+    <div class="section" style="padding: 0 2rem;">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-label"><span class="section-label-line"></span>Bubble Sort Ranking</div>
+          <h2 class="section-title">Trending <em>Now</em></h2>
+        </div>
+        <span class="section-sub" style="font-size:0.78rem; color: var(--text-muted); font-family: monospace;">Sorted
+          via O(n²) Bubble Sort — DSA in action</span>
+      </div>
+      <div class="trending-grid" id="trendingGrid"></div>
+    </div>
+  </div>
+
+  <!-- ═══ DISCOVERY ═══ -->
+  <div id="discovery" style="padding: 5rem 0; border-bottom: 1px solid var(--border);">
+    <div class="section" style="padding: 0 2rem;">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-label"><span class="section-label-line"></span>Search & Filter</div>
+          <h2 class="section-title">Discover <em>Movies</em></h2>
+        </div>
+      </div>
+
+      <div class="search-container reveal">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" id="searchInput" placeholder="Search by title or genre...">
+      </div>
+
+      <div class="filter-row reveal reveal-delay-1">
+        <span class="filter-label">Genre:</span>
+        <button class="filter-pill active" data-genre="All">All</button>
+        <button class="filter-pill" data-genre="Action">Action</button>
+        <button class="filter-pill" data-genre="Drama">Drama</button>
+        <button class="filter-pill" data-genre="Sci-Fi">Sci-Fi</button>
+        <button class="filter-pill" data-genre="Thriller">Thriller</button>
+        <button class="filter-pill" data-genre="Comedy">Comedy</button>
+        <button class="filter-pill" data-genre="Romance">Romance</button>
+        <button class="filter-pill" data-genre="Horror">Horror</button>
+        <button class="filter-pill" data-genre="Animation">Animation</button>
+      </div>
+
+      <div class="sort-row reveal reveal-delay-2">
+        <span class="filter-label">Sort By:</span>
+        <button class="sort-pill active" data-sort="popularity">🔥 Popularity</button>
+        <button class="sort-pill" data-sort="rating">⭐ Rating</button>
+        <button class="sort-pill" data-sort="alpha">🔤 A–Z</button>
+        <button class="sort-pill" data-sort="newest">🗓 Newest</button>
+      </div>
+
+      <div class="sort-row reveal reveal-delay-2" style="margin-top: 0.5rem;">
+        <span class="filter-label" style="color:#00d4aa;">Algorithm:</span>
+        <button class="algo-sort-pill active" data-algo="bubble">Bubble Sort O(n²)</button>
+        <button class="algo-sort-pill" data-algo="quick">Quick Sort O(n log n)</button>
+        <button class="algo-sort-pill" data-algo="merge">Merge Sort O(n log n)</button>
+        <button class="algo-sort-pill" data-algo="insertion">Insertion Sort O(n²)</button>
+        <button class="algo-sort-pill" data-algo="selection">Selection Sort O(n²)</button>
+      </div>
+
+      <div class="year-filter-row reveal reveal-delay-3">
+        <span class="filter-label">Year:</span>
+        <div class="year-slider-wrap">
+          <span class="year-range-label">From <span class="year-val" id="yearFromVal">1970</span></span>
+          <input type="range" class="year-slider" id="yearFrom" min="1970" max="2024" value="1970">
+        </div>
+        <div class="year-slider-wrap">
+          <span class="year-range-label">To <span class="year-val" id="yearToVal">2024</span></span>
+          <input type="range" class="year-slider" id="yearTo" min="1970" max="2024" value="2024">
+        </div>
+      </div>
+
+      <div class="discovery-results-header">
+        <div class="results-count">Showing <span id="resultsCount">0</span> movies</div>
+      </div>
+      <div class="discovery-grid" id="discoveryGrid"></div>
+    </div>
+  </div>
+
+  <!-- ═══ RECOMMENDATION ENGINE ═══ -->
+  <div id="recommendations" style="padding: 5rem 0; border-bottom: 1px solid var(--border);">
+    <div class="section" style="padding: 0 2rem;">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-label"><span class="section-label-line"></span>DSA-Powered Engine</div>
+          <h2 class="section-title">DSA <em>Recommendations</em></h2>
+        </div>
+      </div>
+
+      <div class="engine-panel reveal">
+        <div class="engine-header">
+          <div class="engine-title-row">
+            <span class="engine-icon">⚡</span>
+            <span class="engine-name" id="engineName">Bubble Sort Recommendation Engine</span>
+            <span class="engine-badge">DSA Core</span>
+          </div>
+          <div class="algo-selector" style="margin:0.75rem 0 0.25rem;">
+            <button class="algo-pill active" data-recalgo="bubble" title="O(n²) — Original PopFlix algorithm">Bubble
+              Sort</button>
+            <button class="algo-pill" data-recalgo="quick" title="O(n log n) — Divide and conquer">Quick Sort</button>
+            <button class="algo-pill" data-recalgo="merge" title="O(n log n) — Stable divide and conquer">Merge
+              Sort</button>
+            <button class="algo-pill" data-recalgo="insertion" title="O(n²) — Adaptive, great for small sets">Insertion
+              Sort</button>
+            <button class="algo-pill" data-recalgo="selection" title="O(n²) — Always O(n²) swaps">Selection
+              Sort</button>
+          </div>
+          <div class="algo-complexity" id="algoComplexity">Bubble Sort — Time: O(n²) · Space: O(1) · Stable: Yes</div>
+          <div class="engine-controls" style="margin-top: 0.75rem;">
+            <select class="topk-select" id="topKSelect" title="Select number of recommendations">
+              <option value="5">Top 5</option>
+              <option value="8" selected>Top 8</option>
+              <option value="10">Top 10</option>
+              <option value="15">Top 15</option>
+            </select>
+            <select class="topk-select" id="recGenreSelect" title="Filter recommendations by genre">
+              <option value="All">All Genres</option>
+              <option value="Action">Action</option>
+              <option value="Animation">Animation</option>
+              <option value="Comedy">Comedy</option>
+              <option value="Drama">Drama</option>
+              <option value="Horror">Horror</option>
+              <option value="Romance">Romance</option>
+              <option value="Sci-Fi">Sci-Fi</option>
+              <option value="Thriller">Thriller</option>
+            </select>
+            <div class="algo-toggle">
+              <div class="toggle-switch" id="algoToggle"></div>
+              <span>Algorithm Mode</span>
+            </div>
+            <button class="run-sort-btn" id="refreshVizBtn" style="background: var(--bg-glass); color: #fff;">🔄
+              Refresh</button>
+            <button class="run-sort-btn" id="speedVizBtn" data-speed="1"
+              style="background: var(--bg-glass); color: #fff;">⚡ Speed: 1x</button>
+            <button class="run-sort-btn" id="runSortBtn">▶ Run Sort</button>
+          </div>
+        </div>
+
+        <div class="algo-visualizer" id="algoViz">
+          <div class="algo-viz-header">
+            <div class="algo-viz-title" id="algoVizTitle">Bubble Sort Visualization — O(n²)</div>
+            <div class="algo-metrics-hud">
+              <div class="hud-metric">
+                <span class="hud-metric-label">Comparisons</span>
+                <span class="hud-metric-value" id="hudComps">0</span>
+              </div>
+              <div class="hud-metric">
+                <span class="hud-metric-label">Swaps</span>
+                <span class="hud-metric-value" id="hudSwaps">0</span>
+              </div>
+              <div class="hud-metric">
+                <span class="hud-metric-label">Passes</span>
+                <span class="hud-metric-value" id="hudPasses">0</span>
+              </div>
+            </div>
+          </div>
+          <div class="algo-bars" id="algoBars"></div>
+          <div class="algo-status" id="algoStatus">Press "Run Sort" to watch the algorithm execute in real-time.</div>
+        </div>
+      </div>
+
+      <div class="rec-grid" id="recGrid"></div>
+    </div>
+  </div>
+
+  <!-- ═══ DASHBOARD ═══ -->
+  <div id="dashboard" style="padding: 5rem 0; border-bottom: 1px solid var(--border);">
+    <div class="section" style="padding: 0 2rem;">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-label"><span class="section-label-line"></span>Analytics</div>
+          <h2 class="section-title">Movie <em>Dashboard</em></h2>
+        </div>
+      </div>
+      <div class="dashboard-grid">
+        <div class="dash-panel reveal">
+          <div class="dash-panel-title">Genre Distribution</div>
+          <div id="genreChart"></div>
+        </div>
+        <div class="dash-panel reveal reveal-delay-1">
+          <div class="dash-panel-title">Rating Histogram</div>
+          <div style="position: relative; padding-bottom: 24px;">
+            <div class="rating-hist" id="ratingHist"></div>
+          </div>
+        </div>
+        <div class="dash-panel reveal reveal-delay-2">
+          <div class="dash-panel-title">Catalogue Statistics</div>
+          <div class="stats-grid" id="statsGrid"></div>
+        </div>
+        <div class="dash-panel reveal reveal-delay-3">
+          <div class="dash-panel-title">Activity Timeline</div>
+          <div class="timeline" id="activityTimeline"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="footer-logo">CineVerse DSA</div>
+    <div class="footer-sub">A cinematic evolution of the PopFlix DSA project — Developed by Divyanshu Rai (IG:
+      @divyanshu.xe | GitHub: harmless-bot)</div>
+    <div class="footer-dsa-note">struct Movie { string title; string genre; float popularity; } — powered by Bubble Sort
+      O(n²)</div>
+  </footer>
+
+  <!-- ═══ TOAST CONTAINER ═══ -->
+  <div id="toastContainer"></div>
+
+  <!-- ═══ WATCHLIST DRAWER ═══ -->
+  <div class="wl-overlay" id="wlOverlay" onclick="closeWatchlist()"></div>
+  <div class="wl-drawer" id="wlDrawer">
+    <div class="wl-drawer-header">
+      <div class="wl-drawer-title">
+        🎬 My Watchlist
+        <span class="wl-drawer-count" id="wlDrawerCount">0 films</span>
+      </div>
+      <button class="wl-drawer-close" onclick="closeWatchlist()">✕</button>
+    </div>
+    <div class="wl-drawer-body" id="wlDrawerBody"></div>
+    <div class="wl-drawer-footer" id="wlDrawerFooter" style="display:none;">
+      <button class="wl-clear-btn" onclick="clearWatchlist()">Clear All Films</button>
+    </div>
+  </div>
+
+  <!-- ═══ MOVIE DETAIL MODAL ═══ -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="movieModal">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-hero">
+        <div class="modal-hero-gradient" id="modalHeroGrad"></div>
+        <div class="modal-hero-content">
+          <h2 class="modal-title" id="modalTitle"></h2>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta" id="modalMeta"></div>
+        <div style="margin-bottom:1.25rem; display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+          <button class="modal-wl-btn" id="modalWlBtn" onclick="toggleWatchlistFromModal()">
+            <span id="modalWlIcon">🔖</span> <span id="modalWlText">Save to Watchlist</span>
+          </button>
+        </div>
+        <div class="stream-buttons" id="modalStreamLinks"></div>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-score-row" id="modalScores"></div>
+        <div class="modal-section-title">Related Movies</div>
+        <div class="related-strip" id="relatedStrip"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ═══════════════════════════════════════════════════════
+    //  MOVIE DATA — mirrors C++ struct Movie[] from PopFlix
+    //  struct Movie { string title; string genre; float popularity; };
+    // ═══════════════════════════════════════════════════════
+    const MOVIES = [
+      { id: 1, title: "Interstellar", genre: "Sci-Fi", year: 2014, rating: 8.7, popularity: 94, runtime: 169, language: "English", description: "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival. A visually breathtaking odyssey through time and space.", color: ["#0d1b4d", "#1a3a8a", "#0a0a2e"] },
+      { id: 2, title: "The Dark Knight", genre: "Action", year: 2008, rating: 9.0, popularity: 98, runtime: 152, language: "English", description: "When the menace known as the Joker wreaks havoc on Gotham City, Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.", color: ["#0f0f0f", "#1a1a1a", "#2d2d2d"] },
+      { id: 3, title: "Inception", genre: "Sci-Fi", year: 2010, rating: 8.8, popularity: 96, runtime: 148, language: "English", description: "A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.", color: ["#1a0a2e", "#3a1a5e", "#0d0620"] },
+      { id: 4, title: "Parasite", genre: "Thriller", year: 2019, rating: 8.5, popularity: 91, runtime: 132, language: "Korean", description: "Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan.", color: ["#1a2a0a", "#2d4d15", "#0a1505"] },
+      { id: 5, title: "The Godfather", genre: "Drama", year: 1972, rating: 9.2, popularity: 97, runtime: 175, language: "English", description: "The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant son.", color: ["#1a0000", "#3d0000", "#0a0000"] },
+      { id: 6, title: "Pulp Fiction", genre: "Drama", year: 1994, rating: 8.9, popularity: 95, runtime: 154, language: "English", description: "The lives of two mob hitmen, a boxer, a gangster and his wife, and a pair of bandits intertwine in four tales of violence and redemption.", color: ["#2a1a00", "#5c3a00", "#1a0d00"] },
+      { id: 7, title: "The Shawshank Redemption", genre: "Drama", year: 1994, rating: 9.3, popularity: 99, runtime: 142, language: "English", description: "Two imprisoned men bond over a number of years, finding solace and eventual redemption through acts of common decency.", color: ["#0a1a2a", "#14364f", "#05101a"] },
+      { id: 8, title: "Avengers: Endgame", genre: "Action", year: 2019, rating: 8.4, popularity: 97, runtime: 181, language: "English", description: "After the devastating events of Infinity War, the universe is in ruins. The Avengers assemble once more to reverse Thanos's actions.", color: ["#1a0a0a", "#3d1515", "#0a0505"] },
+      { id: 9, title: "Spirited Away", genre: "Animation", year: 2001, rating: 8.6, popularity: 88, runtime: 125, language: "Japanese", description: "During her family's move to the suburbs, a sullen 10-year-old girl wanders into a world ruled by gods, spirits, and supernatural beings.", color: ["#0a1a1a", "#0d3d3d", "#051010"] },
+      { id: 10, title: "Get Out", genre: "Horror", year: 2017, rating: 7.7, popularity: 84, runtime: 104, language: "English", description: "A young African-American visits his white girlfriend's parents for the weekend, where his simmering uneasiness about their reception of him eventually reaches a boiling point.", color: ["#1a1a0a", "#3d3d15", "#0f0f05"] },
+      { id: 11, title: "La La Land", genre: "Romance", year: 2016, rating: 8.0, popularity: 85, runtime: 128, language: "English", description: "While navigating their careers in Los Angeles, a pianist and an actress fall in love while attempting to reconcile their aspirations.", color: ["#1a0a2a", "#4d1a66", "#0d0515"] },
+      { id: 12, title: "The Grand Budapest Hotel", genre: "Comedy", year: 2014, rating: 8.1, popularity: 82, runtime: 99, language: "English", description: "A writer encounters the owner of an aging European hotel between the wars, who tells him of his early years serving as a lobby boy in the hotel's glorious years.", color: ["#2a0a0a", "#6b1a1a", "#150505"] },
+      { id: 13, title: "Mad Max: Fury Road", genre: "Action", year: 2015, rating: 8.1, popularity: 89, runtime: 120, language: "English", description: "In a post-apocalyptic wasteland, a woman rebels against a tyrannical ruler in search of her homeland with the aid of a group of female prisoners.", color: ["#2a1400", "#6b3800", "#150a00"] },
+      { id: 14, title: "The Matrix", genre: "Sci-Fi", year: 1999, rating: 8.7, popularity: 93, runtime: 136, language: "English", description: "When a beautiful stranger leads computer hacker Neo to a forbidding underworld, he discovers the shocking truth — the life he knows is the elaborate deception of an evil cyber-intelligence.", color: ["#001a00", "#003d00", "#000a00"] },
+      { id: 15, title: "Schindler's List", genre: "Drama", year: 1993, rating: 9.0, popularity: 90, runtime: 195, language: "English", description: "In German-occupied Poland during World War II, industrialist Oskar Schindler gradually becomes concerned for his Jewish workforce after witnessing their persecution.", color: ["#0a0a0a", "#1a1a1a", "#050505"] },
+      { id: 16, title: "Whiplash", genre: "Drama", year: 2014, rating: 8.5, popularity: 87, runtime: 107, language: "English", description: "A promising young drummer enrolls at a cut-throat music conservatory where his dreams of greatness are mentored by an instructor who will stop at nothing to realize a student's potential.", color: ["#1a0505", "#3d0f0f", "#0a0303"] },
+      { id: 17, title: "1917", genre: "Action", year: 2019, rating: 8.3, popularity: 86, runtime: 119, language: "English", description: "April 6th, 1917. As a regiment assembles to wage a war, two soldiers are assigned to race against time and deliver a message that will stop 1,600 men from walking straight into a deadly trap.", color: ["#141a0a", "#2d3d15", "#0a0d05"] },
+      { id: 18, title: "Her", genre: "Sci-Fi", year: 2013, rating: 8.0, popularity: 80, runtime: 126, language: "English", description: "In a near future, a lonely writer develops an unlikely relationship with an operating system designed to meet his every need.", color: ["#2a0a0a", "#6b1a1a", "#150505"] },
+      { id: 19, title: "Knives Out", genre: "Thriller", year: 2019, rating: 7.9, popularity: 83, runtime: 130, language: "English", description: "A detective investigates the death of the patriarch of an eccentric, combative family.", color: ["#1a1a0a", "#3d3d15", "#0d0d05"] },
+      { id: 20, title: "Joker", genre: "Thriller", year: 2019, rating: 8.5, popularity: 91, runtime: 122, language: "English", description: "In Gotham City, mentally troubled comedian Arthur Fleck is disregarded and mistreated by society. He then embarks on a downward spiral of revolution and bloody crime.", color: ["#2a0a00", "#6b2a00", "#150500"] },
+      { id: 21, title: "Coco", genre: "Animation", year: 2017, rating: 8.4, popularity: 88, runtime: 105, language: "English", description: "Aspiring musician Miguel, confronted with his family's ancestral ban on music, enters the Land of the Dead to find his great-great-grandfather.", color: ["#1a0020", "#4d0066", "#0d0010"] },
+      { id: 22, title: "The Silence of the Lambs", genre: "Thriller", year: 1991, rating: 8.6, popularity: 89, runtime: 118, language: "English", description: "A young F.B.I. cadet must receive the help of an incarcerated and manipulative cannibal killer to help catch another serial killer.", color: ["#0a0a0a", "#1a1a1a", "#050505"] },
+      { id: 23, title: "Everything Everywhere All at Once", genre: "Sci-Fi", year: 2022, rating: 7.8, popularity: 85, runtime: 139, language: "English", description: "An aging Chinese immigrant is swept up in an insane adventure in which she alone can save the world by exploring other universes connecting with the lives she could have led.", color: ["#001a2a", "#004d66", "#000d15"] },
+      { id: 24, title: "Oppenheimer", genre: "Drama", year: 2023, rating: 8.3, popularity: 93, runtime: 180, language: "English", description: "The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb during World War II.", color: ["#0a0510", "#20102a", "#050308"] },
+      { id: 25, title: "Dune: Part One", genre: "Sci-Fi", year: 2021, rating: 8.0, popularity: 88, runtime: 155, language: "English", description: "A noble family becomes embroiled in a war for control over the galaxy's most valuable asset while its heir becomes troubled by visions of a dark future.", color: ["#1a1000", "#4d3000", "#0d0800"] },
+      { id: 26, title: "No Country for Old Men", genre: "Thriller", year: 2007, rating: 8.2, popularity: 86, runtime: 122, language: "English", description: "Violence and mayhem ensue after a hunter stumbles upon a drug deal gone wrong and more than two million dollars in cash near the Rio Grande.", color: ["#0a0500", "#1f1000", "#050300"] },
+      { id: 27, title: "Amélie", genre: "Romance", year: 2001, rating: 8.3, popularity: 81, runtime: 122, language: "French", description: "Amélie is an innocent and naive girl in Paris with her own sense of justice, who decides to help those around her and along the way, discovers love.", color: ["#1a0a00", "#4d2000", "#0d0500"] },
+      { id: 28, title: "The Wolf of Wall Street", genre: "Drama", year: 2013, rating: 8.2, popularity: 87, runtime: 180, language: "English", description: "Based on the true story of Jordan Belfort, from his rise to a wealthy stock-broker living the high life to his fall involving crime, corruption and the federal government.", color: ["#1a1500", "#4d4000", "#0d0b00"] },
+      { id: 29, title: "Hereditary", genre: "Horror", year: 2018, rating: 7.3, popularity: 78, runtime: 127, language: "English", description: "A grieving family is haunted by their ancestry after the death of their secretive grandmother and must unravel the mystery to keep their family together.", color: ["#050a0a", "#0f2020", "#020505"] },
+      { id: 30, title: "Portrait of a Lady on Fire", genre: "Romance", year: 2019, rating: 8.1, popularity: 76, runtime: 121, language: "French", description: "On an isolated island in Brittany at the end of the eighteenth century, a female painter falls in love with the subject of her portrait.", color: ["#0a0a1a", "#20203d", "#050510"] },
+      { id: 31, title: "The Lighthouse", genre: "Horror", year: 2019, rating: 7.5, popularity: 72, runtime: 109, language: "English", description: "Two lighthouse keepers try to maintain their sanity while living on a remote and mysterious New England island in the 1890s.", color: ["#0a0a0a", "#141414", "#050505"] },
+      { id: 32, title: "Burning", genre: "Thriller", year: 2018, rating: 7.5, popularity: 70, runtime: 148, language: "Korean", description: "A South Korean man becomes obsessed with a mysterious woman and her enigmatic new acquaintance, who has a strange hobby.", color: ["#1a0a00", "#3d2000", "#0d0500"] },
+      { id: 33, title: "The Revenant", genre: "Action", year: 2015, rating: 8.0, popularity: 84, runtime: 156, language: "English", description: "A frontiersman on a fur trading expedition in the 1820s fights for survival after being mauled by a bear and abandoned by his crew.", color: ["#0a1000", "#14220a", "#050803"] },
+      { id: 34, title: "Tár", genre: "Drama", year: 2022, rating: 7.4, popularity: 73, runtime: 158, language: "English", description: "Set in the international world of classical music, the film centers on Lydia Tár, widely considered one of the greatest living composers and conductors.", color: ["#060a0f", "#0f1a2a", "#030508"] },
+      { id: 35, title: "The Zone of Interest", genre: "Drama", year: 2023, rating: 7.8, popularity: 74, runtime: 105, language: "German", description: "The commandant of Auschwitz, Rudolf Höss, and his wife Hedwig strive to build a dream life for their family in a house and garden next to the camp.", color: ["#0a0f05", "#1a220f", "#050803"] },
+      { id: 36, title: "Drive", genre: "Action", year: 2011, rating: 7.8, popularity: 82, runtime: 100, language: "English", description: "A mysterious man who has multiple jobs as a garage mechanic, a movie stuntman, and a getaway driver seems to be trying to escape his shady activities.", color: ["#00001a", "#00004d", "#00000d"] },
+      { id: 37, title: "Inside Llewyn Davis", genre: "Drama", year: 2013, rating: 7.5, popularity: 69, runtime: 104, language: "English", description: "A week in the life of a young folk singer as he navigates the Greenwich Village folk scene of 1961.", color: ["#0a0a12", "#14141f", "#050508"] },
+      { id: 38, title: "The Favourite", genre: "Drama", year: 2018, rating: 7.5, popularity: 75, runtime: 119, language: "English", description: "In early 18th century England, a frail Queen Anne occupies the throne and her close friend Lady Sarah governs the country in her stead.", color: ["#0a0a00", "#1f1f00", "#050500"] },
+      { id: 39, title: "Once Upon a Time in Hollywood", genre: "Comedy", year: 2019, rating: 7.6, popularity: 79, runtime: 161, language: "English", description: "A faded television actor and his stunt double strive to achieve fame and success in the final years of Hollywood's Golden Age in 1969.", color: ["#1a0a00", "#3d2000", "#0d0500"] },
+      { id: 40, title: "Midsommar", genre: "Horror", year: 2019, rating: 7.1, popularity: 76, runtime: 148, language: "English", description: "A couple travels to Northern Europe to visit a rural hometown's fabled Swedish midsummer festival. What begins as an idyllic retreat quickly devolves into an increasingly disturbing experience.", color: ["#1a1a00", "#3d3d00", "#0d0d00"] },
+      { id: 41, title: "Before Sunrise", genre: "Romance", year: 1995, rating: 8.1, popularity: 77, runtime: 101, language: "English", description: "A young man and woman meet on a train in Europe, and knowing that they will go their separate ways in the morning, they have one night together in Vienna.", color: ["#0a0a1a", "#14142e", "#050510"] },
+      { id: 42, title: "Princess Mononoke", genre: "Animation", year: 1997, rating: 8.4, popularity: 85, runtime: 134, language: "Japanese", description: "On a journey to find the cure for a Tatarigami's curse, Ashitaka finds himself in the middle of a war between the forest gods and Tatara, a mining colony.", color: ["#001a05", "#003d12", "#000d03"] },
+      { id: 43, title: "Blade Runner 2049", genre: "Sci-Fi", year: 2017, rating: 8.0, popularity: 83, runtime: 164, language: "English", description: "Young Blade Runner K's discovery of a long-buried secret leads him to track down former Blade Runner Rick Deckard, who's been missing for thirty years.", color: ["#00050a", "#000f1a", "#000205"] },
+      { id: 44, title: "Ex Machina", genre: "Sci-Fi", year: 2014, rating: 7.7, popularity: 80, runtime: 108, language: "English", description: "A young programmer is selected to participate in a ground-breaking experiment in synthetic intelligence by evaluating the human qualities of a highly advanced humanoid A.I.", color: ["#050a0a", "#0f1a1a", "#020505"] },
+      { id: 45, title: "Birdman", genre: "Comedy", year: 2014, rating: 7.7, popularity: 79, runtime: 119, language: "English", description: "A faded superhero actor attempts to revive a rusty Broadway play in the face of a changed world to reclaim his past glory.", color: ["#0a0505", "#1f0f0f", "#050303"] },
+      { id: 46, title: "The Irishman", genre: "Drama", year: 2019, rating: 7.8, popularity: 77, runtime: 209, language: "English", description: "An organized crime figure recalls his involvement with the mob and his time working as a hitman for powerful Teamster boss Jimmy Hoffa.", color: ["#0a0500", "#1f1000", "#050300"] },
+      { id: 47, title: "Roma", genre: "Drama", year: 2018, rating: 7.7, popularity: 72, runtime: 135, language: "Spanish", description: "A year in the life of a middle-class family's maid in Mexico City in the early 1970s.", color: ["#0a0a0a", "#0a0a0a", "#050505"] },
+      { id: 48, title: "Moonlight", genre: "Drama", year: 2016, rating: 7.4, popularity: 74, runtime: 111, language: "English", description: "A young African-American man grapples with his identity and sexuality while experiencing the everyday struggles of childhood, adolescence, and burgeoning adulthood.", color: ["#00051a", "#000f3d", "#00020d"] },
+      { id: 49, title: "The Witch", genre: "Horror", year: 2015, rating: 6.9, popularity: 68, runtime: 92, language: "English", description: "A family in 1630s New England is torn apart by the forces of witchcraft, black magic, and possession.", color: ["#050505", "#0f0f0f", "#020202"] },
+      { id: 50, title: "Annihilation", genre: "Sci-Fi", year: 2018, rating: 7.4, popularity: 76, runtime: 115, language: "English", description: "A biologist signs up for a dangerous, secret expedition into a mysterious zone where the laws of nature don't apply.", color: ["#001a00", "#004d00", "#000d00"] }
+    ];
+
+    // ═══════════════════════════════════════════════════════
+    //  DSA ENGINE — Bubble Sort (mirrors C++ from PopFlix)
+    //  void sortByPopularity(Movie arr[], int n)
+    // ═══════════════════════════════════════════════════════
+    function bubbleSort(arr, key = 'popularity') {
+      const a = [...arr];
+      const n = a.length;
+      for (let i = 0; i < n - 1; i++) {
+        for (let j = 0; j < n - i - 1; j++) {
+          if (a[j][key] < a[j + 1][key]) {
+            [a[j], a[j + 1]] = [a[j + 1], a[j]];
+          }
+        }
+      }
+      return a;
+    }
+
+    // ─── Quick Sort ───────────────────────────────────────
+    function quickSort(arr, key = 'popularity') {
+      const a = [...arr];
+      function qs(lo, hi) {
+        if (lo >= hi) return;
+        const pivot = a[hi][key];
+        let i = lo - 1;
+        for (let j = lo; j < hi; j++) {
+          if (a[j][key] > pivot) { i++;[a[i], a[j]] = [a[j], a[i]]; }
+        }
+        [a[i + 1], a[hi]] = [a[hi], a[i + 1]];
+        const p = i + 1;
+        qs(lo, p - 1);
+        qs(p + 1, hi);
+      }
+      qs(0, a.length - 1);
+      return a;
+    }
+
+    // ─── Merge Sort ───────────────────────────────────────
+    function mergeSort(arr, key = 'popularity') {
+      if (arr.length <= 1) return arr;
+      const mid = Math.floor(arr.length / 2);
+      const left = mergeSort(arr.slice(0, mid), key);
+      const right = mergeSort(arr.slice(mid), key);
+      const result = [];
+      let l = 0, r = 0;
+      while (l < left.length && r < right.length) {
+        if (left[l][key] >= right[r][key]) result.push(left[l++]);
+        else result.push(right[r++]);
+      }
+      return result.concat(left.slice(l)).concat(right.slice(r));
+    }
+
+    // ─── Insertion Sort ───────────────────────────────────
+    function insertionSort(arr, key = 'popularity') {
+      const a = [...arr];
+      for (let i = 1; i < a.length; i++) {
+        const cur = a[i];
+        let j = i - 1;
+        while (j >= 0 && a[j][key] < cur[key]) { a[j + 1] = a[j]; j--; }
+        a[j + 1] = cur;
+      }
+      return a;
+    }
+
+    // ─── Selection Sort ───────────────────────────────────
+    function selectionSort(arr, key = 'popularity') {
+      const a = [...arr];
+      for (let i = 0; i < a.length - 1; i++) {
+        let maxIdx = i;
+        for (let j = i + 1; j < a.length; j++) {
+          if (a[j][key] > a[maxIdx][key]) maxIdx = j;
+        }
+        if (maxIdx !== i) [a[i], a[maxIdx]] = [a[maxIdx], a[i]];
+      }
+      return a;
+    }
+
+    // ─── Universal Sort Dispatcher ────────────────────────
+    function sortMovies(arr, key = 'popularity', algo = 'bubble') {
+      switch (algo) {
+        case 'quick': return quickSort(arr, key);
+        case 'merge': return mergeSort(arr, key);
+        case 'insertion': return insertionSort(arr, key);
+        case 'selection': return selectionSort(arr, key);
+        default: return bubbleSort(arr, key);
+      }
+    }
+
+    const ALGO_INFO = {
+      bubble: { name: 'Bubble Sort', time: 'O(n²)', space: 'O(1)', stable: 'Yes' },
+      quick: { name: 'Quick Sort', time: 'O(n log n)', space: 'O(log n)', stable: 'No' },
+      merge: { name: 'Merge Sort', time: 'O(n log n)', space: 'O(n)', stable: 'Yes' },
+      insertion: { name: 'Insertion Sort', time: 'O(n²)', space: 'O(1)', stable: 'Yes' },
+      selection: { name: 'Selection Sort', time: 'O(n²)', space: 'O(1)', stable: 'No' },
+    };
+
+    // Get top-K recommendations (mirrors recommend() from PopFlix)
+    function recommend(movies, k, key = 'popularity', algo = 'bubble') {
+      return sortMovies(movies, key, algo).slice(0, k);
+    }
+
+    // Search movies by title substring (mirrors searchByTitle)
+    function searchMovies(movies, query) {
+      const q = query.toLowerCase();
+      return movies.filter(m =>
+        m.title.toLowerCase().includes(q) ||
+        m.genre.toLowerCase().includes(q)
+      );
+    }
+
+    // ═══════════════════════════════════════════════════════
+    //  STATE
+    // ═══════════════════════════════════════════════════════
+    function loadWatchlist() {
+      try { return JSON.parse(localStorage.getItem('cineverse_watchlist') || '[]'); }
+      catch (e) { return []; }
+    }
+    function saveWatchlist() {
+      try { localStorage.setItem('cineverse_watchlist', JSON.stringify(state.watchlist)); }
+      catch (e) { }
+    }
+
+    let state = {
+      searchQuery: '',
+      genre: 'All',
+      sort: 'popularity',
+      sortAlgo: 'bubble',
+      recAlgo: 'bubble',
+      yearFrom: 1970,
+      yearTo: 2024,
+      algoMode: false,
+      topK: 8,
+      recsGenerated: 0,
+      watchlist: loadWatchlist(),
+      history: [],
+      currentModalId: null,
+      tmdbKey: localStorage.getItem('cineverse_tmdb_key') || '15d2ea6d0dc1d476efbca3eba2b9bbfb',
+      posterCache: {}
+    };
+
+    // ═══════════════════════════════════════════════════════
+    //  TMDB API — Real Posters & Movie Data
+    // ═══════════════════════════════════════════════════════
+    function saveTmdbKey() {
+      const key = document.getElementById('tmdbApiInput').value.trim();
+      const status = document.getElementById('apiStatus');
+      if (!key) { status.textContent = '⚠ Please enter a key'; status.className = 'api-status visible error'; return; }
+      status.textContent = 'Verifying…'; status.className = 'api-status visible';
+      // Verify by fetching one movie
+      fetchTmdbSearch('Inception', key).then(data => {
+        if (data && data.results && data.results.length > 0) {
+          state.tmdbKey = key;
+          localStorage.setItem('cineverse_tmdb_key', key);
+          status.textContent = '✓ Connected! Loading posters…'; status.className = 'api-status visible';
+          loadAllPosters();
+          setTimeout(() => dismissApiBanner(), 1800);
+        } else {
+          status.textContent = '✕ Invalid key, please check'; status.className = 'api-status visible error';
+        }
+      }).catch(() => {
+        status.textContent = '✕ Network error or invalid key'; status.className = 'api-status visible error';
+      });
+    }
+
+    function dismissApiBanner() {
+      document.getElementById('apiSetupBanner').classList.add('hidden');
+      document.getElementById('navbar').style.top = '0';
+      // Also hide the banner margin from hero
+      document.getElementById('hero').style.paddingTop = '';
+    }
+
+    async function fetchTmdbSearch(title, key) {
+      const q = encodeURIComponent(title);
+      const url = `https://api.themoviedb.org/3/search/movie?api_key=${key}&query=${q}&language=en-US&page=1`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('TMDB API error');
+      return res.json();
+    }
+
+    async function loadAllPosters() {
+      if (!state.tmdbKey) return;
+
+      const fetchPromises = MOVIES.map(movie => {
+        if (state.posterCache[movie.id]) return Promise.resolve();
+        return fetchTmdbSearch(movie.title, state.tmdbKey)
+          .then(data => {
+            if (data.results && data.results.length > 0) {
+              const hit = data.results.find(r => Math.abs(r.release_date?.split('-')[0] - movie.year) <= 1) || data.results[0];
+              if (hit.poster_path) {
+                const url = `https://image.tmdb.org/t/p/w500${hit.poster_path}`;
+                state.posterCache[movie.id] = url;
+                state.posterCache[movie.id + '_tmdb_id'] = hit.id;
+
+                // Instantly update UI posters without waiting for all to finish
+                document.querySelectorAll(`img.movie-poster-img[data-movie-id="${movie.id}"]`).forEach(img => {
+                  img.src = url;
+                  img.style.display = 'block';
+                  if (img.nextElementSibling) img.nextElementSibling.style.display = 'none';
+                });
+              }
+            }
+          })
+          .catch(e => { /* skip */ });
+      });
+
+      // Concurrently fetch all posters for maximum speed (TMDB easily handles this concurrency)
+      await Promise.all(fetchPromises);
+
+      // Final state sync
+      renderCarousel(); renderTrending(); renderDiscovery(); renderRecommendations();
+      showToast('add', '🎬 Fast movie posters loaded!');
+    }
+
+    // Auto-load if key exists
+    if (state.tmdbKey) {
+      document.getElementById('tmdbApiInput').value = state.tmdbKey;
+      document.getElementById('apiSetupBanner').classList.add('hidden');
+      setTimeout(loadAllPosters, 800);
+    }
+
+    function getPosterUrl(movie) {
+      return state.posterCache[movie.id] || null;
+    }
+
+    function getTmdbId(movie) {
+      return state.posterCache[movie.id + '_tmdb_id'] || null;
+    }
+
+    function getImdbUrl(movie) {
+      // Direct IMDB search link
+      return `https://www.imdb.com/find/?q=${encodeURIComponent(movie.title)}&s=tt&exact=true`;
+    }
+
+    function getJustWatchUrl(movie) {
+      return `https://www.justwatch.com/us/search?q=${encodeURIComponent(movie.title)}`;
+    }
+
+    function getTmdbUrl(movie) {
+      const tmdbId = getTmdbId(movie);
+      return tmdbId ? `https://www.themoviedb.org/movie/${tmdbId}` : `https://www.themoviedb.org/search?query=${encodeURIComponent(movie.title)}`;
+    }
+
+    function buildStreamButtons(movie) {
+      return `
+    <a href="https://1shows.org/search?q=${encodeURIComponent(movie.title)}" target="_blank" rel="noopener" class="stream-btn oneshows" title="Watch free on 1shows" onclick="event.stopPropagation()">
+      <span class="stream-btn-icon">🍿</span> Watch 1shows
+    </a>
+    <a href="${getImdbUrl(movie)}" target="_blank" rel="noopener" class="stream-btn imdb" title="View on IMDb" onclick="event.stopPropagation()">
+      <span class="stream-btn-icon">⭐</span> IMDb
+    </a>
+    <a href="${getTmdbUrl(movie)}" target="_blank" rel="noopener" class="stream-btn tmdb-btn" title="View on TMDB" onclick="event.stopPropagation()">
+      <span class="stream-btn-icon">🎬</span> TMDB
+    </a>`;
+    }
+
+
+    function posterGrad(movie, width = '100%', height = '100%') {
+      const [c1, c2, c3] = movie.color;
+      return `background: linear-gradient(145deg, ${c1} 0%, ${c2} 50%, ${c3} 100%);
+          width:${width}; height:${height};`;
+    }
+
+    function starRating(r) {
+      const filled = Math.round(r / 2);
+      return '★'.repeat(filled) + '☆'.repeat(5 - filled);
+    }
+
+    // ═══════════════════════════════════════════════════════
+    //  RENDER MOVIE CARD
+    // ═══════════════════════════════════════════════════════
+    function renderMovieCard(movie, extraClass = '', rank = null, delayIdx = 0) {
+      const floatDur = 5 + (movie.id % 4);
+      const floatDelay = (movie.id % 6) * 0.5;
+      const inWL = state.watchlist.includes(movie.id);
+      const posterUrl = getPosterUrl(movie);
+      const posterHtml = posterUrl
+        ? `<img class="movie-poster-img" data-movie-id="${movie.id}" src="${posterUrl}" alt="${movie.title}" loading="lazy"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+       <div class="movie-poster-gradient" style="${posterGrad(movie)};display:none;"></div>`
+        : `<img class="movie-poster-img" data-movie-id="${movie.id}" src="" alt="${movie.title}" loading="lazy" style="display:none;"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+       <div class="movie-poster-gradient" style="${posterGrad(movie)}"></div>`;
+
+      return `
+<div class="movie-card ${extraClass}"
+     style="--float-dur:${floatDur}s; --float-delay:${floatDelay}s; animation-delay:${delayIdx * 0.06}s; position:relative;"
+     onclick="addRipple(event,this);openModal(${movie.id})">
+  <div class="movie-poster" style="position:relative;overflow:hidden;">
+    ${posterHtml}
+    <div class="poster-overlay" style="position:absolute;inset:0;z-index:2;"></div>
+    <div class="movie-poster-inner" style="position:absolute;bottom:0;left:0;right:0;z-index:3;padding:0.5rem;">
+      <span class="movie-year-badge">${movie.year}</span>
+      <span class="movie-rating-badge">★ ${movie.rating}</span>
+    </div>
+    ${rank !== null ? `<div class="rec-rank-overlay" style="position:absolute;top:0.5rem;left:0.5rem;z-index:4;">${rank}</div>` : ''}
+    <button class="wl-btn ${inWL ? 'in-watchlist' : ''}"
+            style="position:absolute;top:0.5rem;right:0.5rem;z-index:5;"
+            onclick="event.stopPropagation();toggleWatchlist(${movie.id})"
+            title="${inWL ? 'Remove from watchlist' : 'Add to watchlist'}">🔖</button>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-genre-tag">${movie.genre}</div>
+    <div class="movie-card-title">${movie.title}</div>
+    <div class="movie-popularity-bar">
+      <div class="movie-popularity-fill" style="width:${movie.popularity}%"></div>
+    </div>
+  </div>
+</div>`;
+    }
+
+    // ═══════════════════════════════════════════════════════
+    //  FEATURED CAROUSEL
+    // ═══════════════════════════════════════════════════════
+    function renderCarousel() {
+      const featured = sortMovies(MOVIES, 'rating', 'merge').slice(0, 16);
+      const track = document.getElementById('carouselTrack');
+      track.innerHTML = featured.map((m, i) => `
+    <div class="carousel-card" style="animation-delay:${i * 0.08}s">
+      ${renderMovieCard(m, '', null, i)}
+    </div>`).join('');
+
+      // Drag to scroll
+      const container = document.getElementById('carousel');
+      let isDown = false, startX, scrollLeft;
+      container.addEventListener('mousedown', e => {
+        isDown = true; container.classList.add('grabbing');
+        startX = e.pageX - container.offsetLeft;
+        scrollLeft = container.scrollLeft;
+      });
+      container.addEventListener('mouseleave', () => { isDown = false; container.classList.remove('grabbing'); });
+      container.addEventListener('mouseup', () => { isDown = false; container.classList.remove('grabbing'); });
+      container.addEventListener('mousemove', e => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - container.offsetLeft;
+        container.scrollLeft = scrollLeft - (x - startX) * 1.5;
+      });
+    }
+
+    // ═══════════════════════════════════════════════════════
+    //  TRENDING SECTION
+    // ═══════════════════════════════════════════════════════
+    function renderTrending() {
+      const sorted = sortMovies(MOVIES, 'popularity', state.sortAlgo).slice(0, 12);
+      const grid = document.getElementById('trendingGrid');
+      grid.innerHTML = sorted.map((m, i) => {
+        const posterUrl = getPosterUrl(m);
+        const thumbHtml = posterUrl
+          ? `<img class="trending-thumb-img" src="${posterUrl}" alt="${m.title}" loading="lazy" onerror="this.style.display='none'">`
+          : `<div style="${posterGrad(m, '52px', '72px')} border-radius:8px;"></div>`;
+        return `
+    <div class="trending-item" style="animation: fadeUp 0.6s ease ${i * 0.06}s both;" onclick="openModal(${m.id})">
+      <div class="trending-rank ${i < 3 ? 'top' : ''}">${i + 1}</div>
+      <div class="trending-thumb">${thumbHtml}</div>
+      <div class="trending-info">
+        <div class="trending-title">${m.title}</div>
+        <div class="trending-meta">
+          <span>${m.genre}</span>
+          <span>★ ${m.rating}</span>
+        </div>
+        <div class="trending-pop-bar" style="margin-top:6px;">
+          <div class="trending-pop-fill" style="width:${m.popularity}%; transition: width 1s ${i * 0.06}s ease;"></div>
+        </div>
+      </div>
+    </div>`}).join('');
+    }
+
+    // ═══════════════════════════════════════════════════════
+    //  DISCOVERY
+    // ═══════════════════════════════════════════════════════
+    function getFilteredMovies() {
+      let movies = [...MOVIES];
+      if (state.searchQuery) movies = searchMovies(movies, state.searchQuery);
+      if (state.genre !== 'All') movies = movies.filter(m => m.genre === state.genre);
+      // Year range filter
+      movies = movies.filter(m => m.year >= state.yearFrom && m.year <= state.yearTo);
+      switch (state.sort) {
+        case 'popularity': return sortMovies(movies, 'popularity', state.sortAlgo);
+        case 'rating': return sortMovies(movies, 'rating', state.sortAlgo);
+        case 'alpha': return movies.sort((a, b) => a.title.localeCompare(b.title));
+        case 'newest': return movies.sort((a, b) => b.year - a.year);
+        default: return movies;
+      }
+    }
+
+    function renderDiscovery() {
+      const movies = getFilteredMovies();
+      const grid = document.getElementById('discoveryGrid');
+      document.getElementById('resultsCount').textContent = movies.length;
+
+      if (!movies.length) {
+        grid.innerHTML = `<div class="no-results">
+      <div class="no-results-icon">🎬</div>
+      <div class="no-results-text">No movies found. Try a different search.</div>
+    </div>`;
+        return;
+      }
+      grid.innerHTML = movies.map((m, i) => renderMovieCard(m, '', null, i)).join('');
+    }
+
+    // ═══════════════════════════════════════════════════════
+    //  RECOMMENDATIONS
+    // ═══════════════════════════════════════════════════════
+    function renderRecommendations() {
+      const genreFilter = document.getElementById('recGenreSelect') ? document.getElementById('recGenreSelect').value : 'All';
+      let filteredMovies = MOVIES;
+      if (genreFilter !== 'All') {
+        filteredMovies = MOVIES.filter(m => m.genre === genreFilter);
+      }
+      const recs = sortMovies(filteredMovies, 'popularity', state.recAlgo).slice(0, state.topK);
+      const grid = document.getElementById('recGrid');
+      grid.innerHTML = recs.map((m, i) => {
+        const confidence = Math.round((m.popularity / 100) * 100);
+        return `
+<div class="rec-card" style="animation-delay:${i * 0.04}s; position:relative;" onclick="openModal(${m.id})">
+  <div class="movie-poster">
+    ${getPosterUrl(m)
+            ? `<img class="movie-poster-img" data-movie-id="${m.id}" src="${getPosterUrl(m)}" alt="${m.title}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+         <div class="movie-poster-gradient" style="${posterGrad(m)};display:none;">`
+            : `<img class="movie-poster-img" data-movie-id="${m.id}" src="" alt="${m.title}" loading="lazy" style="display:none;" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+         <div class="movie-poster-gradient" style="${posterGrad(m)}">`
+          }
+      <div class="poster-overlay"></div>
+      <div class="rec-rank-overlay">${i + 1}</div>
+      <div class="movie-poster-inner" style="position:relative;z-index:1;">
+        <span class="movie-year-badge">${m.year}</span>
+        <span class="movie-rating-badge">★ ${m.rating}</span>
+      </div>
+    </div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-genre-tag">${m.genre}</div>
+    <div class="movie-card-title">${m.title}</div>
+  </div>
+  <div class="rec-confidence">
+    <span class="rec-confidence-label">Match</span>
+    <div class="rec-confidence-bar"><div class="rec-confidence-fill" style="width:${confidence}%"></div></div>
+    <span class="rec-confidence-pct">${confidence}%</span>
+  </div>
+  <div style="height:0.75rem;"></div>
+</div>`;
+      }).join('');
+      state.recsGenerated += state.topK;
+    }
+
+    // ═══════════════════════════════════════════════════════
+    //  BUBBLE SORT VISUALIZER
+    // ═══════════════════════════════════════════════════════
+    async function runAlgoVisualization() {
+      const arr = MOVIES.slice(0, 15);
+      const barsContainer = document.getElementById('algoBars');
+      const status = document.getElementById('algoStatus');
+      const btn = document.getElementById('runSortBtn');
+      const hudComps = document.getElementById('hudComps');
+      const hudSwaps = document.getElementById('hudSwaps');
+      const hudPasses = document.getElementById('hudPasses');
+
+      if (btn) btn.disabled = true;
+
+      const n = arr.length;
+
+      // Create DOM elements dynamically
+      barsContainer.innerHTML = '';
+      const barElements = [];
+
+      // Dynamic width/left calculations
+      const barWidthPercent = 80 / n;
+      const gapPercent = 20 / (n + 1);
+
+      for (let i = 0; i < n; i++) {
+        const el = document.createElement('div');
+        el.className = 'algo-movie-card';
+        el.style.width = `${barWidthPercent}%`;
+        el.style.left = `${gapPercent + i * (barWidthPercent + gapPercent)}%`;
+        const posterSrc = getPosterUrl(arr[i]) ? getPosterUrl(arr[i]) : `https://ui-avatars.com/api/?name=${encodeURIComponent(arr[i].title)}&background=random&color=fff&size=200`;
+        el.innerHTML = `
+      <img src="${posterSrc}" onerror="this.src='https://via.placeholder.com/200x300?text=No+Poster'" alt="poster"/>
+      <span class="algo-card-value">${Math.round(arr[i].popularity)}</span>
+    `;
+        barsContainer.appendChild(el);
+        barElements.push({ el, val: arr[i].popularity, currentPos: i });
+      }
+
+      let comparisons = 0;
+      let swaps = 0;
+      let passes = 0;
+
+      function updateHUD() {
+        if (hudComps) hudComps.textContent = comparisons;
+        if (hudSwaps) hudSwaps.textContent = swaps;
+        if (hudPasses) hudPasses.textContent = passes;
+      }
+      updateHUD();
+
+      function setComparing(idx1, idx2) {
+        barElements.forEach(b => b.el.classList.remove('comparing'));
+        if (idx1 !== -1) {
+          const b1 = barElements.find(b => b.currentPos === idx1);
+          if (b1) b1.el.classList.add('comparing');
+        }
+        if (idx2 !== -1) {
+          const b2 = barElements.find(b => b.currentPos === idx2);
+          if (b2) b2.el.classList.add('comparing');
+        }
+      }
+
+      function setSorted(idx) {
+        const b = barElements.find(b => b.currentPos === idx);
+        if (b) b.el.classList.add('sorted');
+      }
+
+      async function swap(idx1, idx2) {
+        const b1 = barElements.find(b => b.currentPos === idx1);
+        const b2 = barElements.find(b => b.currentPos === idx2);
+
+        // Intense Visual Effect (Swapping)
+        if (b1) b1.el.classList.add('swapping');
+        if (b2) b2.el.classList.add('swapping');
+
+        // Logical Swap
+        if (b1) b1.currentPos = idx2;
+        if (b2) b2.currentPos = idx1;
+
+        // Visual Swap
+        if (b1) b1.el.style.left = `${gapPercent + idx2 * (barWidthPercent + gapPercent)}%`;
+        if (b2) b2.el.style.left = `${gapPercent + idx1 * (barWidthPercent + gapPercent)}%`;
+
+        swaps++;
+        updateHUD();
+
+        // Add a slight delay for the swap animation to play out
+        await delay(500);
+
+        // Remove Intense Visual Effect
+        if (b1) b1.el.classList.remove('swapping');
+        if (b2) b2.el.classList.remove('swapping');
+      }
+
+      const delay = ms => new Promise(r => setTimeout(r, ms / (window.vizGlobalSpeed || 1)));
+      const algo = state.recAlgo;
+      const info = ALGO_INFO[algo];
+      status.textContent = `Starting ${info.name} Engine...`;
+      await delay(600);
+
+      function getValAt(idx) {
+        return barElements.find(b => b.currentPos === idx).val;
+      }
+
+      if (algo === 'bubble') {
+        for (let i = 0; i < n - 1; i++) {
+          if (window.vizGlobalAbort) return;
+          passes++; updateHUD();
+          for (let j = 0; j < n - i - 1; j++) {
+            if (window.vizGlobalAbort) return;
+            const v1 = getValAt(j);
+            const v2 = getValAt(j + 1);
+            status.textContent = `Pass ${i + 1}: Comparing indices ${j} and ${j + 1} (${Math.round(v1)} vs ${Math.round(v2)})`;
+            setComparing(j, j + 1);
+            comparisons++; updateHUD();
+            await delay(300);
+
+            if (v1 < v2) { // descending
+              status.textContent = `${Math.round(v1)} < ${Math.round(v2)} — Swapping...`;
+              await swap(j, j + 1);
+            }
+          }
+          setSorted(n - i - 1);
+        }
+        setSorted(0);
+      } else if (algo === 'selection') {
+        for (let i = 0; i < n - 1; i++) {
+          if (window.vizGlobalAbort) return;
+          passes++; updateHUD();
+          let maxIdx = i;
+          for (let j = i + 1; j < n; j++) {
+            if (window.vizGlobalAbort) return;
+            const vMax = getValAt(maxIdx);
+            const vCurr = getValAt(j);
+            status.textContent = `Pass ${i + 1}: Finding max... comparing current max ${Math.round(vMax)} with ${Math.round(vCurr)}`;
+            setComparing(maxIdx, j);
+            comparisons++; updateHUD();
+            await delay(300);
+            if (vCurr > vMax) { maxIdx = j; }
+          }
+          if (maxIdx !== i) {
+            status.textContent = `Pass ${i + 1}: Swapping max element to its correct position.`;
+            setComparing(i, maxIdx);
+            await swap(i, maxIdx);
+          }
+          setSorted(i);
+        }
+        setSorted(n - 1);
+      } else if (algo === 'insertion') {
+        setSorted(0);
+        for (let i = 1; i < n; i++) {
+          if (window.vizGlobalAbort) return;
+          passes++; updateHUD();
+          let j = i - 1;
+          let currPos = i;
+          while (j >= 0) {
+            if (window.vizGlobalAbort) return;
+            const vJ = getValAt(j);
+            const vCurr = getValAt(currPos);
+            status.textContent = `Pass ${i}: Comparing ${Math.round(vJ)} with ${Math.round(vCurr)} to insert...`;
+            setComparing(j, currPos);
+            comparisons++; updateHUD();
+            await delay(300);
+
+            if (vJ < vCurr) {
+              status.textContent = `Swapping...`;
+              await swap(j, currPos);
+              currPos = j;
+              j--;
+            } else {
+              break;
+            }
+          }
+          for (let k = 0; k <= i; k++) setSorted(k);
+        }
+      } else {
+        status.textContent = `Running ${info.name} (simplified simulation)...`;
+        for (let i = 0; i < n; i++) {
+          if (window.vizGlobalAbort) return;
+          passes++; updateHUD();
+          for (let j = i + 1; j < n; j++) {
+            if (window.vizGlobalAbort) return;
+            const vI = getValAt(i);
+            const vJ = getValAt(j);
+            setComparing(i, j);
+            comparisons++; updateHUD();
+            await delay(200);
+            if (vI < vJ) { await swap(i, j); }
+          }
+          setSorted(i);
+        }
+        setSorted(n - 1);
+      }
+
+      if (window.vizGlobalAbort) return;
+      setComparing(-1, -1);
+      for (let i = 0; i < n; i++) setSorted(i);
+      status.textContent = `✓ ${info.name} execution complete! Final Result: Sorted Array.`;
+      if (btn) btn.disabled = false;
+    }
+
+    // ═══════════════════════════════════════════════════════
+    //  DASHBOARD
+    // ═══════════════════════════════════════════════════════
+    function renderDashboard() {
+      // Genre distribution
+      const genreChart = document.getElementById('genreChart');
+      const genres = {};
+      MOVIES.forEach(m => genres[m.genre] = (genres[m.genre] || 0) + 1);
+      const sorted = Object.entries(genres).sort((a, b) => b[1] - a[1]);
+      const max = sorted[0][1];
+      genreChart.innerHTML = sorted.map(([g, c]) => `
+    <div class="genre-bar-row">
+      <span class="genre-bar-label">${g}</span>
+      <div class="genre-bar-track">
+        <div class="genre-bar-fill" data-target="${Math.round(c / max * 100)}" style="--target-width:${Math.round(c / max * 100)}%"></div>
+      </div>
+      <span class="genre-bar-count">${c}</span>
+    </div>`).join('');
+
+      // Rating histogram
+      const hist = document.getElementById('ratingHist');
+      const buckets = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+      MOVIES.forEach(m => {
+        const b = Math.min(9, Math.floor((m.rating - 6) / 0.35));
+        if (b >= 0) buckets[b]++;
+      });
+      const maxB = Math.max(...buckets);
+      hist.innerHTML = buckets.map((c, i) => {
+        const h = maxB ? Math.round(c / maxB * 72) : 0;
+        const label = (6 + i * 0.35).toFixed(1);
+        return `<div class="rating-hist-bar" style="height:${h}px">
+      <span class="rating-hist-label">${label}</span>
+    </div>`;
+      }).join('');
+
+      // Stats
+      const avgRating = (MOVIES.reduce((s, m) => s + m.rating, 0) / MOVIES.length).toFixed(1);
+      const avgPop = Math.round(MOVIES.reduce((s, m) => s + m.popularity, 0) / MOVIES.length);
+      document.getElementById('statsGrid').innerHTML = `
+    <div class="stat-box"><span class="stat-box-num">${MOVIES.length}</span><div class="stat-box-label">Total Movies</div></div>
+    <div class="stat-box"><span class="stat-box-num">${Object.keys(genres).length}</span><div class="stat-box-label">Genres</div></div>
+    <div class="stat-box"><span class="stat-box-num">${avgRating}</span><div class="stat-box-label">Avg Rating</div></div>
+    <div class="stat-box"><span class="stat-box-num">${avgPop}%</span><div class="stat-box-label">Avg Popularity</div></div>`;
+
+      // Timeline
+      const events = [
+        { a: 'Bubble Sort engine initialized', t: 'Now', active: true },
+        { a: '50 films indexed into array', t: 'Build time', active: true },
+        { a: 'Genre filter system loaded', t: 'Build time', active: false },
+        { a: 'Top-K recommender ready', t: 'Build time', active: false },
+        { a: 'Search module activated', t: 'Build time', active: false },
+        { a: 'Dashboard analytics built', t: 'Build time', active: false },
+      ];
+      document.getElementById('activityTimeline').innerHTML = events.map((e, i) => `
+    <div class="timeline-item" style="animation-delay:${i * 0.1}s">
+      <div class="timeline-dot ${e.active ? 'active' : ''}">✓</div>
+      <div class="timeline-content">
+        <div class="timeline-action">${e.a}</div>
+        <div class="timeline-time">${e.t}</div>
+      </div>
+    </div>`).join('');
+
+      // Animate bars when visible
+      setTimeout(() => {
+        document.querySelectorAll('.genre-bar-fill').forEach(el => {
+          el.style.width = el.dataset.target + '%';
+        });
+      }, 600);
+    }
+
+    // ═══════════════════════════════════════════════════════
+    //  MODAL
+    // ═══════════════════════════════════════════════════════
+    function openModal(movieId) {
+      const movie = MOVIES.find(m => m.id === movieId);
+      if (!movie) return;
+
+      state.currentModalId = movieId;
+      state.history.unshift(movie.title);
+
+      // Hero: use real poster if available
+      const posterUrl = getPosterUrl(movie);
+      const modalHeroGrad = document.getElementById('modalHeroGrad');
+      if (posterUrl) {
+        modalHeroGrad.style.cssText = `background: url('${posterUrl}') center/cover no-repeat; width:100%; height:240px; position:relative;`;
+        modalHeroGrad.innerHTML = `<div style="position:absolute;inset:0;background:linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(7,7,16,0.95));"></div>`;
+      } else {
+        modalHeroGrad.innerHTML = '';
+        modalHeroGrad.style.cssText = posterGrad(movie, '100%', '240px');
+      }
+
+      document.getElementById('modalTitle').textContent = movie.title;
+
+      document.getElementById('modalMeta').innerHTML = [
+        `<span class="modal-tag accent">★ ${movie.rating}</span>`,
+        `<span class="modal-tag">${movie.year}</span>`,
+        `<span class="modal-tag">${movie.runtime} min</span>`,
+        `<span class="modal-tag">${movie.language}</span>`,
+        `<span class="modal-tag">${movie.genre}</span>`,
+        `<span class="modal-tag">Pop: ${movie.popularity}%</span>`,
+      ].join('');
+
+      document.getElementById('modalDesc').textContent = movie.description;
+
+      // Streaming / external links
+      document.getElementById('modalStreamLinks').innerHTML = buildStreamButtons(movie);
+
+      document.getElementById('modalScores').innerHTML = `
+    <div class="modal-score-item">
+      <div class="modal-score-label">Rating</div>
+      <div class="modal-score-bar"><div class="modal-score-fill" style="width:${(movie.rating / 10) * 100}%"></div></div>
+      <div class="modal-score-val">${movie.rating}/10</div>
+    </div>
+    <div class="modal-score-item">
+      <div class="modal-score-label">Popularity</div>
+      <div class="modal-score-bar"><div class="modal-score-fill" style="width:${movie.popularity}%"></div></div>
+      <div class="modal-score-val">${movie.popularity}%</div>
+    </div>
+    <div class="modal-score-item">
+      <div class="modal-score-label">Match Score</div>
+      <div class="modal-score-bar"><div class="modal-score-fill" style="width:${Math.round((movie.rating / 10) * (movie.popularity / 100) * 100)}%"></div></div>
+      <div class="modal-score-val">${Math.round((movie.rating / 10) * (movie.popularity / 100) * 100)}%</div>
+    </div>`;
+
+      // Related: same genre
+      const related = MOVIES.filter(m => m.genre === movie.genre && m.id !== movie.id).slice(0, 8);
+      document.getElementById('relatedStrip').innerHTML = related.map(m => {
+        const pUrl = getPosterUrl(m);
+        return `
+    <div class="related-mini" onclick="openModal(${m.id})">
+      <div class="related-mini-poster" style="${pUrl ? '' : posterGrad(m, '80px', '110px')} border-radius:8px; overflow:hidden; position:relative;">
+        ${pUrl ? `<img src="${pUrl}" alt="${m.title}" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'">` : ''}
+      </div>
+      <div class="related-mini-title">${m.title}</div>
+    </div>`;
+      }).join('');
+
+      document.getElementById('modalOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      updateModalWlBtn(movieId);
+    }
+
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.getElementById('modalOverlay').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeModal();
+    });
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // ═══════════════════════════════════════════════════════
+    //  WATCHLIST SYSTEM
+    // ═══════════════════════════════════════════════════════
+    function toggleWatchlist(movieId) {
+      const idx = state.watchlist.indexOf(movieId);
+      const movie = MOVIES.find(m => m.id === movieId);
+      if (idx === -1) {
+        state.watchlist.push(movieId);
+        showToast('add', `"${movie.title}" added to watchlist`);
+      } else {
+        state.watchlist.splice(idx, 1);
+        showToast('remove', `"${movie.title}" removed`);
+      }
+      saveWatchlist();
+      updateWlBadge();
+      updateWlDrawer();
+      // Refresh card buttons in DOM
+      document.querySelectorAll('.wl-btn').forEach(btn => {
+        const id = parseInt(btn.closest('.movie-card, .rec-card')?.getAttribute('onclick')?.match(/\d+/)?.[0]);
+        if (id === movieId) {
+          btn.classList.toggle('in-watchlist', state.watchlist.includes(movieId));
+        }
+      });
+      if (state.currentModalId === movieId) updateModalWlBtn(movieId);
+    }
+
+    function toggleWatchlistFromModal() {
+      if (state.currentModalId) toggleWatchlist(state.currentModalId);
+    }
+
+    function updateModalWlBtn(movieId) {
+      const btn = document.getElementById('modalWlBtn');
+      const icon = document.getElementById('modalWlIcon');
+      const text = document.getElementById('modalWlText');
+      if (!btn) return;
+      const inWL = state.watchlist.includes(movieId);
+      btn.classList.toggle('in-watchlist', inWL);
+      icon.textContent = inWL ? '✓' : '🔖';
+      text.textContent = inWL ? 'In Watchlist' : 'Save to Watchlist';
+    }
+
+    function updateWlBadge() {
+      const badge = document.getElementById('wlBadge');
+      const count = state.watchlist.length;
+      badge.textContent = count;
+      badge.classList.toggle('has-items', count > 0);
+    }
+
+    function openWatchlist() {
+      document.getElementById('wlOverlay').classList.add('open');
+      document.getElementById('wlDrawer').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      updateWlDrawer();
+    }
+
+    function closeWatchlist() {
+      document.getElementById('wlOverlay').classList.remove('open');
+      document.getElementById('wlDrawer').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function clearWatchlist() {
+      if (!state.watchlist.length) return;
+      state.watchlist = [];
+      saveWatchlist();
+      updateWlBadge();
+      updateWlDrawer();
+      showToast('remove', 'Watchlist cleared');
+      renderDiscovery();
+    }
+
+    function updateWlDrawer() {
+      const body = document.getElementById('wlDrawerBody');
+      const footer = document.getElementById('wlDrawerFooter');
+      const countEl = document.getElementById('wlDrawerCount');
+      const count = state.watchlist.length;
+
+      countEl.textContent = `${count} film${count !== 1 ? 's' : ''}`;
+      footer.style.display = count > 0 ? '' : 'none';
+
+      if (count === 0) {
+        body.innerHTML = `
+      <div class="wl-empty">
+        <div class="wl-empty-icon">🎬</div>
+        <div class="wl-empty-title">Your watchlist is empty</div>
+        <div class="wl-empty-sub">Click the bookmark icon on any movie card to save it here. Your list persists across sessions.</div>
+      </div>`;
+        return;
+      }
+
+      const movies = state.watchlist.map(id => MOVIES.find(m => m.id === id)).filter(Boolean);
+      body.innerHTML = movies.map((m, i) => `
+    <div class="wl-item" style="animation-delay:${i * 0.06}s" onclick="closeWatchlist();setTimeout(()=>openModal(${m.id}),150)">
+      <div class="wl-item-poster">
+        <div style="${posterGrad(m, '44px', '62px')} border-radius:6px;"></div>
+      </div>
+      <div class="wl-item-info">
+        <div class="wl-item-title">${m.title}</div>
+        <div class="wl-item-meta">
+          <span>${m.year}</span>
+          <span>·</span>
+          <span>${m.genre}</span>
+          <span>·</span>
+          <span class="wl-item-rating">★ ${m.rating}</span>
+        </div>
+      </div>
+      <button class="wl-item-remove" onclick="event.stopPropagation();toggleWatchlist(${m.id})" title="Remove">✕</button>
+    </div>`).join('');
+    }
+
+    // ═══════════════════════════════════════════════════════
+    //  TOAST SYSTEM
+    // ═══════════════════════════════════════════════════════
+    function showToast(type, message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.innerHTML = `<span class="toast-icon">${type === 'add' ? '🔖' : '✕'}</span> ${message}`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.add('exiting');
+        setTimeout(() => toast.remove(), 300);
+      }, 2400);
+    }
+
+    // ═══════════════════════════════════════════════════════
+    //  HERO STATS COUNTER ANIMATION
+    // ═══════════════════════════════════════════════════════
+    function animateCounter(el, target, decimals = 0, suffix = '', duration = 1800) {
+      let start = null;
+      const step = ts => {
+        if (!start) start = ts;
+        const progress = Math.min((ts - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const val = eased * target;
+        el.textContent = decimals > 0 ? val.toFixed(decimals) : Math.round(val).toLocaleString();
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
+    // ═══════════════════════════════════════════════════════
+    //  PARTICLES
+    // ═══════════════════════════════════════════════════════
+    function initParticles() {
+      const canvas = document.getElementById('particles-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let W = canvas.width = window.innerWidth;
+      let H = canvas.height = window.innerHeight;
+      window.addEventListener('resize', () => { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; });
+
+      for (let i = 0; i < 60; i++) {
+        particles.push({
+          x: Math.random() * W, y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.3, vy: -Math.random() * 0.5 - 0.1,
+          r: Math.random() * 1.5 + 0.3,
+          alpha: Math.random() * 0.5 + 0.1,
+          life: Math.random()
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, W, H);
+        particles.forEach(p => {
+          p.x += p.vx; p.y += p.vy;
+          p.life += 0.003;
+          if (p.y < 0 || p.life > 1) {
+            p.x = Math.random() * W; p.y = H + 10;
+            p.life = 0;
+          }
+          const alpha = p.alpha * Math.sin(p.life * Math.PI);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(232, 160, 32, ${alpha})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    // ═══════════════════════════════════════════════════════
+    //  MOUSE TRACKING GLOW
+    // ═══════════════════════════════════════════════════════
+    function initMouseGlow() {
+      const hero = document.getElementById('hero');
+      hero.addEventListener('mousemove', e => {
+        const x = (e.clientX / window.innerWidth) * 100;
+        const y = (e.clientY / window.innerHeight) * 100;
+        hero.style.setProperty('--mx', x + '%');
+        hero.style.setProperty('--my', y + '%');
+      });
+    }
+
+    // ═══════════════════════════════════════════════════════
+    //  SCROLL REVEAL
+    // ═══════════════════════════════════════════════════════
+    function initScrollReveal() {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    // ═══════════════════════════════════════════════════════
+    //  RIPPLE EFFECT
+    // ═══════════════════════════════════════════════════════
+    function addRipple(e, el) {
+      const ripple = document.createElement('span');
+      ripple.className = 'ripple';
+      const rect = el.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      ripple.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - rect.left - size / 2}px;top:${e.clientY - rect.top - size / 2}px;`;
+      el.appendChild(ripple);
+      ripple.addEventListener('animationend', () => ripple.remove());
+    }
+
+
+    function initEvents() {
+      // Navbar scroll
+      window.addEventListener('scroll', () => {
+        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+      });
+
+      // Search
+      document.getElementById('searchInput').addEventListener('input', e => {
+        state.searchQuery = e.target.value;
+        renderDiscovery();
+      });
+
+      // Genre filters
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.genre = btn.dataset.genre;
+          renderDiscovery();
+        });
+      });
+
+      // Sort pills
+      document.querySelectorAll('.sort-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.sort-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.sort = btn.dataset.sort;
+          renderDiscovery();
+        });
+      });
+
+      // Algorithm sort pills (discovery)
+      document.querySelectorAll('.algo-sort-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.algo-sort-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.sortAlgo = btn.dataset.algo;
+          renderDiscovery();
+          showToast('add', `Sorting with ${ALGO_INFO[state.sortAlgo].name}`);
+        });
+      });
+
+      // Recommendation algo pills
+      document.querySelectorAll('.algo-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.algo-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.recAlgo = btn.dataset.recalgo;
+          const info = ALGO_INFO[state.recAlgo];
+          document.getElementById('engineName').textContent = `${info.name} Recommendation Engine`;
+          document.getElementById('algoComplexity').textContent = `${info.name} — Time: ${info.time} · Space: ${info.space} · Stable: ${info.stable}`;
+          document.getElementById('algoVizTitle').textContent = `${info.name} Visualization — ${info.time}`;
+          renderRecommendations();
+          showToast('add', `Switched to ${info.name}`);
+        });
+      });
+
+      // Year range sliders
+      const yearFrom = document.getElementById('yearFrom');
+      const yearTo = document.getElementById('yearTo');
+      const yearFromVal = document.getElementById('yearFromVal');
+      const yearToVal = document.getElementById('yearToVal');
+      yearFrom.addEventListener('input', () => {
+        const val = parseInt(yearFrom.value);
+        if (val > state.yearTo - 1) { yearFrom.value = state.yearTo - 1; return; }
+        state.yearFrom = val;
+        yearFromVal.textContent = val;
+        renderDiscovery();
+      });
+      yearTo.addEventListener('input', () => {
+        const val = parseInt(yearTo.value);
+        if (val < state.yearFrom + 1) { yearTo.value = state.yearFrom + 1; return; }
+        state.yearTo = val;
+        yearToVal.textContent = val;
+        renderDiscovery();
+      });
+
+      // Recommendations Engine Settings
+      document.getElementById('topKSelect').addEventListener('change', e => {
+        state.topK = parseInt(e.target.value);
+        renderRecommendations();
+      });
+      const recGenreSelect = document.getElementById('recGenreSelect');
+      if (recGenreSelect) {
+        recGenreSelect.addEventListener('change', e => {
+          renderRecommendations();
+        });
+      }
+
+      // Algorithm mode toggle
+      const toggle = document.getElementById('algoToggle');
+      toggle.addEventListener('click', () => {
+        state.algoMode = !state.algoMode;
+        toggle.classList.toggle('on', state.algoMode);
+        document.getElementById('algoViz').classList.toggle('visible', state.algoMode);
+      });
+
+      // Run Sort button
+      document.getElementById('runSortBtn').addEventListener('click', () => {
+        window.vizGlobalAbort = false;
+        if (!state.algoMode) {
+          state.algoMode = true;
+          document.getElementById('algoToggle').classList.add('on');
+          document.getElementById('algoViz').classList.add('visible');
+        }
+        runAlgoVisualization();
+      });
+
+      // Refresh & Speed Controls
+      window.vizGlobalAbort = false;
+      window.vizGlobalSpeed = 1;
+
+      document.getElementById('refreshVizBtn').addEventListener('click', () => {
+        window.vizGlobalAbort = true;
+        document.getElementById('algoBars').innerHTML = '';
+        document.getElementById('algoStatus').textContent = 'Visualization aborted and refreshed. Press "Run Sort" to start again.';
+        document.getElementById('runSortBtn').disabled = false;
+      });
+
+      document.getElementById('speedVizBtn').addEventListener('click', (e) => {
+        let currentSpeed = parseInt(e.target.dataset.speed) || 1;
+        let nextSpeed = currentSpeed === 1 ? 2 : (currentSpeed === 2 ? 4 : 1);
+        e.target.dataset.speed = nextSpeed;
+        e.target.textContent = `⚡ Speed: ${nextSpeed}x`;
+        window.vizGlobalSpeed = nextSpeed;
+      });
+    }
+
+    // ═══════════════════════════════════════════════════════
+    //  INIT
+    // ═══════════════════════════════════════════════════════
+    function init() {
+      console.log("%c CineVerse DSA Engine Initiated ", "background: #e8a020; color: #000; font-weight: bold; font-size: 14px;");
+      console.log("%c Developed by Divyanshu Rai ", "background: #111; color: #e8a020; font-weight: bold; font-size: 12px;");
+      console.log("%c IG: @divyanshu.xe | GitHub: harmless-bot ", "background: #111; color: #aaa; font-size: 11px;");
+      initParticles();
+      initMouseGlow();
+      initScrollReveal();
+      initEvents();
+      renderCarousel();
+      renderTrending();
+      renderDiscovery();
+      renderRecommendations();
+      renderDashboard();
+      updateWlBadge();
+      updateWlDrawer();
+
+      // Animate hero stats
+      const avgRating = MOVIES.reduce((s, m) => s + m.rating, 0) / MOVIES.length;
+      setTimeout(() => {
+        animateCounter(document.getElementById('stat-movies'), MOVIES.length, 0);
+        animateCounter(document.getElementById('stat-genres'), new Set(MOVIES.map(m => m.genre)).size, 0);
+        animateCounter(document.getElementById('stat-recs'), 12847, 0);
+        animateCounter(document.getElementById('stat-rating'), avgRating, 1);
+      }, 1200);
+
+      // Re-observe dynamically added reveal elements
+      setTimeout(() => {
+        document.querySelectorAll('.reveal').forEach(el => {
+          if (!el.classList.contains('revealed')) {
+            const observer = new IntersectionObserver(entries => {
+              entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); observer.unobserve(e.target); } });
+            }, { threshold: 0.1 });
+            observer.observe(el);
+          }
+        });
+      }, 300);
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+
+</html>
